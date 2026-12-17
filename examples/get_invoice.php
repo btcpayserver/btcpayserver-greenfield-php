@@ -16,9 +16,9 @@ $invoiceId = '';
 try {
     echo 'Get invoice data:' . PHP_EOL;
     $client = new Invoice($host, $apiKey);
-    var_dump($client->getInvoice($storeId, $invoiceId));
+    var_dump($client->getInvoice($invoiceId));
     echo 'Get invoice payment methods:' . PHP_EOL;
-    var_dump($client->getPaymentMethods($storeId, $invoiceId));
+    var_dump($client->getPaymentMethods($invoiceId));
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();
 }

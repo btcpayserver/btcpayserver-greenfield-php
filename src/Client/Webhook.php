@@ -32,9 +32,9 @@ class Webhook extends AbstractClient
         }
     }
 
-    public function getWebhook(string $storeId, string $webhookId): ResultWebhook
+    public function getWebhook(string $webhookId): ResultWebhook
     {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/webhooks/' . urlencode($webhookId);
+        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId);
         $headers = $this->getRequestHeaders();
         $method = 'GET';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -47,9 +47,9 @@ class Webhook extends AbstractClient
         }
     }
 
-    public function getLatestDeliveries(string $storeId, string $webhookId, string $count): WebhookDeliveryList
+    public function getLatestDeliveries(string $webhookId, string $count): WebhookDeliveryList
     {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/webhooks/' . urlencode($webhookId) . '/deliveries?count=' . urlencode($count);
+        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId) . '/deliveries?count=' . urlencode($count);
         $headers = $this->getRequestHeaders();
         $method = 'GET';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -62,9 +62,9 @@ class Webhook extends AbstractClient
         }
     }
 
-    public function getDelivery(string $storeId, string $webhookId, string $deliveryId): WebhookDelivery
+    public function getDelivery(string $webhookId, string $deliveryId): WebhookDelivery
     {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/webhooks/' . urlencode($webhookId) . '/deliveries/' . urlencode($deliveryId);
+        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId) . '/deliveries/' . urlencode($deliveryId);
         $headers = $this->getRequestHeaders();
         $method = 'GET';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -82,14 +82,13 @@ class Webhook extends AbstractClient
      *
      * The delivery's JSON request sent to the endpoint.
      *
-     * @param string $storeId
      * @param string $webhookId
      * @param string $deliveryId
      * @return string JSON request
      */
-    public function getDeliveryRequest(string $storeId, string $webhookId, string $deliveryId): string
+    public function getDeliveryRequest(string $webhookId, string $deliveryId): string
     {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/webhooks/' . urlencode($webhookId) . '/deliveries/' . urlencode($deliveryId);
+        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId) . '/deliveries/' . urlencode($deliveryId) . '/request';
         $headers = $this->getRequestHeaders();
         $method = 'GET';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -104,15 +103,13 @@ class Webhook extends AbstractClient
     /**
      * Redeliver the delivery.
      *
-     * @param string $storeId
      * @param string $webhookId
      * @param string $deliveryId
      * @return string The new delivery id being broadcasted. (Broadcast happen asynchronously with this call)
      */
-    public function redeliverDelivery(string $storeId, string $webhookId, string $deliveryId): string
+    public function redeliverDelivery(string $webhookId, string $deliveryId): string
     {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/webhooks/' .
-                        urlencode($webhookId) . '/deliveries/' . urlencode($deliveryId) . '/redeliver';
+        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId) . '/deliveries/' . urlencode($deliveryId) . '/redeliver';
         $headers = $this->getRequestHeaders();
         $method = 'POST';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -184,7 +181,6 @@ class Webhook extends AbstractClient
      * @throws \JsonException
      */
     public function updateWebhook(
-        string $storeId,
         string $url,
         string $webhookId,
         ?array $specificEvents,
@@ -217,7 +213,7 @@ class Webhook extends AbstractClient
             ];
         }
 
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/webhooks/' . urlencode($webhookId);
+        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId);
         $headers = $this->getRequestHeaders();
         $method = 'PUT';
         $response = $this->getHttpClient()->request($method, $url, $headers, json_encode($data, JSON_THROW_ON_ERROR));
@@ -249,9 +245,9 @@ class Webhook extends AbstractClient
         return false;
     }
 
-    public function deleteWebhook(string $storeId, string $webhookId): void
+    public function deleteWebhook(string $webhookId): void
     {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/webhooks/' . urlencode($webhookId);
+        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId);
         $headers = $this->getRequestHeaders();
         $method = 'DELETE';
         $response = $this->getHttpClient()->request($method, $url, $headers);

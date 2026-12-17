@@ -88,12 +88,9 @@ class PullPayment extends AbstractClient
     }
 
     public function archivePullPayment(
-        string $storeId,
         string $pullPaymentId
     ): bool {
-        $url = $this->getApiUrl() . 'stores/' .
-        urlencode($storeId) . '/' . 'pull-payments/' .
-        urlencode($pullPaymentId);
+        $url = $this->getApiUrl() . 'pull-payments/' . urlencode($pullPaymentId);
 
         $headers = $this->getRequestHeaders();
         $method = 'DELETE';
@@ -108,14 +105,11 @@ class PullPayment extends AbstractClient
     }
 
     public function approvePayout(
-        string $storeId,
         string $payoutId,
         int $revision,
         ?string $rateRule
     ): PullPaymentPayout {
-        $url = $this->getApiUrl() . 'stores/' .
-                    urlencode($storeId) . '/' . 'payouts/' .
-                    urlencode($payoutId);
+        $url = $this->getApiUrl() . 'payouts/' . urlencode($payoutId);
 
         $headers = $this->getRequestHeaders();
         $method = 'POST';
@@ -140,12 +134,9 @@ class PullPayment extends AbstractClient
     }
 
     public function cancelPayout(
-        string $storeId,
         string $payoutId
     ): bool {
-        $url = $this->getApiUrl() . 'stores/' .
-                    urlencode($storeId) . '/' . 'payouts/' .
-                    urlencode($payoutId);
+        $url = $this->getApiUrl() . 'payouts/' . urlencode($payoutId);
 
         $headers = $this->getRequestHeaders();
         $method = 'DELETE';
@@ -160,12 +151,9 @@ class PullPayment extends AbstractClient
     }
 
     public function markPayoutAsPaid(
-        string $storeId,
         string $payoutId
     ): bool {
-        $url = $this->getApiUrl() . 'stores/' .
-                    urlencode($storeId) . '/' . 'payouts/' .
-                    urlencode($payoutId) . '/mark-paid';
+        $url = $this->getApiUrl() . 'payouts/' . urlencode($payoutId) . '/mark-paid';
 
         $headers = $this->getRequestHeaders();
         $method = 'POST';
