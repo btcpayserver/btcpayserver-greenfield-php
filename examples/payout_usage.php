@@ -50,14 +50,14 @@ class PullPayments
             var_dump(
                 $client->createPullPayment(
                     $this->storeId,
-                    $paymentName,
                     $paymentAmount,
                     $paymentCurrency,
                     $paymentPeriod,
                     $boltExpiration,
-                    $autoApproveClaims,
                     $startsAt,
                     $expiresAt,
+                    $paymentName,
+                    $autoApproveClaims,
                     $paymentMethods
                 )
             );

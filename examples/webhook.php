@@ -155,7 +155,7 @@ class WebhookExample
 
         try {
             $client = new \BTCPayServer\Client\Webhook($this->host, $this->apiKey);
-            var_dump($client->updateWebhook($url, $this->webhookId, $specificEvents));
+            var_dump($client->updateWebhook($this->webhookId, $url, $specificEvents));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
