@@ -122,10 +122,11 @@ final class CanonicalEndpointsTest extends TestCase
         $client->getStoreWebhooks('store-id');
         $client->createWebhook('store-id', 'https://merchant.example/webhook', null, null);
         $client->getWebhook('webhook-id');
-        $client->getLatestDeliveries('webhook-id', '5');
+        $client->getLatestDeliveries('webhook-id', 5);
+        $client->getLatestDeliveries('webhook-id');
         $client->getDelivery('webhook-id', 'delivery-id');
         $client->getDeliveryRequest('webhook-id', 'delivery-id');
-        $client->updateWebhook('https://merchant.example/webhook', 'webhook-id', null);
+        $client->updateWebhook('webhook-id', 'https://merchant.example/webhook', null);
         $client->deleteWebhook('webhook-id');
         $this->httpClient->body = '"new-delivery-id"';
         $client->redeliverDelivery('webhook-id', 'delivery-id');
@@ -135,6 +136,7 @@ final class CanonicalEndpointsTest extends TestCase
             ['POST', 'https://example.com/api/v1/stores/store-id/webhooks'],
             ['GET', 'https://example.com/api/v1/webhooks/webhook-id'],
             ['GET', 'https://example.com/api/v1/webhooks/webhook-id/deliveries?count=5'],
+            ['GET', 'https://example.com/api/v1/webhooks/webhook-id/deliveries?count=100'],
             ['GET', 'https://example.com/api/v1/webhooks/webhook-id/deliveries/delivery-id'],
             ['GET', 'https://example.com/api/v1/webhooks/webhook-id/deliveries/delivery-id/request'],
             ['PUT', 'https://example.com/api/v1/webhooks/webhook-id'],

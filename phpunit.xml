@@ -4,5 +4,10 @@
         <testsuite name="all">
             <directory>tests</directory>
         </testsuite>
+        <testsuite name="unit">
+            <directory>tests</directory>
+            <exclude>tests/BaseTest.php</exclude>
+            <exclude>tests/LightningInternalNodeTest.php</exclude>
+        </testsuite>
     </testsuites>
 </phpunit>
