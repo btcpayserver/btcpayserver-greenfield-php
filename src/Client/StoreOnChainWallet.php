@@ -136,7 +136,7 @@ class StoreOnChainWallet extends AbstractClient
     public function unReserveLastStoreOnChainWalletAddress(
         string $storeId,
         string $cryptoCode
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'stores/' .
                     urlencode($storeId) . '/payment-methods' . '/OnChain' . '/' .
                     urlencode($cryptoCode) . '/wallet' . '/address';
@@ -147,7 +147,7 @@ class StoreOnChainWallet extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

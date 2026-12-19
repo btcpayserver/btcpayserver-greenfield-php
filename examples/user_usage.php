@@ -29,7 +29,7 @@ class Users
     {
         try {
             $client = new User($this->host, $this->apiKey);
-            var_dump($client->deleteCurrentUserProfile());
+            $client->deleteCurrentUserProfile();
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
@@ -53,7 +53,7 @@ class Users
     {
         try {
             $client = new User($this->host, $this->apiKey);
-            var_dump($client->deleteUser($userId));
+            $client->deleteUser($userId);
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
@@ -63,7 +63,7 @@ class Users
     {
         try {
             $client = new User($this->host, $this->apiKey);
-            var_dump($client->setUserLock($userId, $toggle));
+            $client->setUserLock($userId, $toggle);
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }

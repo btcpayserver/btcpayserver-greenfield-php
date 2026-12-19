@@ -41,8 +41,7 @@ print("\nRevoke api key for different user.\n");
 
 try {
     $client = new Apikey($host, $apiKey);
-    $uKey = $client->revokeApiKeyForUser($userEmail, $uKey->getData()['apiKey']);
-    var_dump($uKey);
+    $client->revokeApiKeyForUser($userEmail, $uKey->getData()['apiKey']);
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();
 }

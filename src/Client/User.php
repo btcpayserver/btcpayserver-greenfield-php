@@ -24,7 +24,7 @@ class User extends AbstractClient
         }
     }
 
-    public function deleteCurrentUserProfile(): bool
+    public function deleteCurrentUserProfile(): void
     {
         $url = $this->getApiUrl() . 'users/me';
         $headers = $this->getRequestHeaders();
@@ -32,7 +32,7 @@ class User extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
@@ -68,7 +68,7 @@ class User extends AbstractClient
         }
     }
 
-    public function deleteUser(string $idOrMail): bool
+    public function deleteUser(string $idOrMail): void
     {
         $url = $this->getApiUrl() . 'users/' . urlencode($idOrMail);
         $headers = $this->getRequestHeaders();
@@ -76,13 +76,13 @@ class User extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
     }
 
-    public function setUserLock(string $idOrMail, bool $locked): bool
+    public function setUserLock(string $idOrMail, bool $locked): void
     {
         $url = $this->getApiUrl() . 'users/' . urlencode($idOrMail) . '/lock';
         $headers = $this->getRequestHeaders();
@@ -98,7 +98,7 @@ class User extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

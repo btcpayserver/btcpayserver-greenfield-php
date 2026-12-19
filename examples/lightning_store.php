@@ -38,11 +38,11 @@ class LightningStores
 
         try {
             $client = new LightningStore($this->host, $this->apiKey);
-            var_dump($client->connectToLightningNode(
+            $client->connectToLightningNode(
                 $this->cryptoCode,
                 $this->storeId,
                 $nodeURI
-            ));
+            );
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
@@ -69,13 +69,13 @@ class LightningStores
 
         try {
             $client = new LightningStore($this->host, $this->apiKey);
-            var_dump($client->openChannel(
+            $client->openChannel(
                 $this->cryptoCode,
                 $this->storeId,
                 $nodeURI,
                 $channelAmount,
                 $feeRate
-            ));
+            );
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }

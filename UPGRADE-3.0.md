@@ -149,6 +149,47 @@ and all list/create endpoints such as `Invoice::getAllInvoices()` /
   `proceedWithPayjoin()`, `proceedWithBroadcast()`, `noChange()`, `rbf()`,
   `selectedInputs()` (those were request fields, not response fields).
 
+## Return types changed from `bool` to `void`
+
+Success-only methods that used to `return true` (and throw an exception on
+error) now return `void`. Replace return-value checks with `try`/`catch`:
+
+```php
+// 2.x
+if ($client->deleteStore($storeId)) {
+    // success
+}
+
+// 3.0
+try {
+    $client->deleteStore($storeId);
+} catch (\BTCPayServer\Exception\BTCPayException $e) {
+    // handle error
+}
+```
+
+Affected methods:
+
+- `ApiKey::revokeCurrentApiKey()`, `revokeApiKey()`, `revokeApiKeyForUser()`
+- `LightningInternalNode::connectToLightningNode()`, `openChannel()`
+- `LightningStore::connectToLightningNode()`, `openChannel()`
+- `Notification::removeNotification()`
+- `PullPayment::archivePullPayment()`, `cancelPayout()`, `markPayoutAsPaid()`
+- `Store::deleteStore()`
+- `StoreEmail::sendMail()`
+- `StoreOnChainWallet::unReserveLastStoreOnChainWalletAddress()`
+- `StorePaymentMethod::removePaymentMethod()`,
+  `StorePaymentMethodOnChain::removePaymentMethod()`,
+  `StorePaymentMethodLightningNetwork::removePaymentMethod()` and
+  `AbstractStorePaymentMethodClient::removePaymentMethod()`
+- `StoreUser::addUser()`, `StoreUser::deleteUser()`
+- `User::deleteCurrentUserProfile()`, `deleteUser()`, `setUserLock()`
+
+Real boolean helpers are unchanged, e.g.
+`Webhook::isIncomingWebhookRequestValid()` and
+`InvoiceCheckoutOptions::isRedirectAutomatically()`.
+
+
 ## Other changes
 
 - `Result\Invoice` gains `getPaidAmount()`, `totalAmountPaid()` (alias of

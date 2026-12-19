@@ -208,7 +208,7 @@ class Store extends AbstractClient
         }
     }
 
-    public function deleteStore(string $storeId): bool
+    public function deleteStore(string $storeId): void
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId);
         $headers = $this->getRequestHeaders();
@@ -216,7 +216,7 @@ class Store extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

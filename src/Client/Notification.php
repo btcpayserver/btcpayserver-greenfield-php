@@ -81,7 +81,7 @@ class Notification extends AbstractClient
         }
     }
 
-    public function removeNotification(string $id): bool
+    public function removeNotification(string $id): void
     {
         $url = $this->getApiUrl() . 'users/me/notifications/' . urlencode($id);
 
@@ -91,7 +91,7 @@ class Notification extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
