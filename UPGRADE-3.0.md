@@ -71,6 +71,12 @@ and all list/create endpoints such as `Invoice::getAllInvoices()` /
 
 ## Other changes
 
+- New `AppsClient` covers the Point of Sale and Crowdfund app endpoints
+  (`getApps`, `getStoreApps`, `getApp`, `createPosApp`, `getPosApp`,
+  `updatePosApp`, `createCrowdfundApp`, `getCrowdfundApp`,
+  `updateCrowdfundApp`, `deleteApp`, `getAppSales`, `getAppTopItems`,
+  `uploadAppImage`, `deleteAppItemImage`) with `PosAppRequest`,
+  `CrowdfundAppRequest` request objects and matching `*Result` classes (#104).
 - `StoreRate::getSettings(string $storeId, string $rateSource = 'primary')` and
   `StoreRate::updateSettings(..., string $rateSource = 'primary')` accept an
   optional `$rateSource` (`primary` or `fallback`) to read/update fallback rate
