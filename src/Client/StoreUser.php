@@ -26,7 +26,7 @@ class StoreUser extends AbstractClient
         string $storeId,
         string $userId,
         string $role
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/users';
         $headers = $this->getRequestHeaders();
         $method = 'POST';
@@ -42,14 +42,14 @@ class StoreUser extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
     }
 
 
-    public function deleteUser(string $storeId, string $idOrMail): bool
+    public function deleteUser(string $storeId, string $idOrMail): void
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/users/' . urlencode($idOrMail);
         $headers = $this->getRequestHeaders();
@@ -57,7 +57,7 @@ class StoreUser extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

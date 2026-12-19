@@ -35,7 +35,7 @@ class LightningStore extends AbstractClient
         string $cryptoCode,
         string $storeId,
         ?string $nodeURI
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'stores/' .
                 urlencode($storeId) . '/lightning/' .
                 urlencode($cryptoCode) . '/connect';
@@ -53,7 +53,7 @@ class LightningStore extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
@@ -85,7 +85,7 @@ class LightningStore extends AbstractClient
         string $nodeURI,
         string $channelAmount,
         int $feeRate
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'stores/' .
                 urlencode($storeId) . '/lightning/' .
                 urlencode($cryptoCode) . '/channels';
@@ -105,7 +105,7 @@ class LightningStore extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

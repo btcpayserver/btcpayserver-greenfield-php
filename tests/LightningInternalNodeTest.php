@@ -76,21 +76,16 @@ final class LightningInternalNodeTest extends BaseTest
     }
 
     /** @group connectToLightningNode */
-    public function testItCanConnectToALightningNodeAndReturnsLightningNodeConnectionObject(): void
+    public function testItCanConnectToALightningNode(): void
     {
         $this->markTestSkipped('This test is skipped because I always get 503.');
         $lightningClient = new \BTCPayServer\Client\LightningInternalNode($this->host, $this->apiKey);
 
-        try {
-            $lightningNodeConnection = $lightningClient->connectToLightningNode(
-                cryptoCode: 'BTC',
-                nodeURI: $this->nodeUri,
-            );
-
-            $this->assertInstanceOf(\BTCPayServer\Result\LightningNodeConnection::class, $lightningNodeConnection);
-        } catch (\BTCPayServer\Client\BTCPayServerException $e) {
-            die($e->getMessage());
-        }
+        $this->expectNotToPerformAssertions();
+        $lightningClient->connectToLightningNode(
+            cryptoCode: 'BTC',
+            nodeURI: $this->nodeUri,
+        );
     }
 
     /** @group getNodeInformation */

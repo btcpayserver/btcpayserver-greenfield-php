@@ -87,10 +87,10 @@ class StoreOnChainWallets
 
         try {
             $client = new StoreOnChainWallet($this->host, $this->apiKey);
-            var_dump($client->unReserveLastStoreOnChainWalletAddress(
+            $client->unReserveLastStoreOnChainWalletAddress(
                 $this->storeId,
                 $cryptoCode
-            ));
+            );
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }

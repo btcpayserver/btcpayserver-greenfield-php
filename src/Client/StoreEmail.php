@@ -64,7 +64,7 @@ class StoreEmail extends AbstractClient
         string $email,
         string $subject,
         string $body
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/email/send';
         $headers = $this->getRequestHeaders();
         $method = 'POST';
@@ -81,7 +81,7 @@ class StoreEmail extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

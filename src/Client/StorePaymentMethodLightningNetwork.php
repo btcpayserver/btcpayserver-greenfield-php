@@ -92,9 +92,8 @@ class StorePaymentMethodLightningNetwork extends AbstractStorePaymentMethodClien
      * @param string $storeId
      * @param string $cryptoCode
      *
-     * @return bool
      */
-    public function removePaymentMethod(string $storeId, string $cryptoCode): bool
+    public function removePaymentMethod(string $storeId, string $cryptoCode): void
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_LIGHTNING . '/' . $cryptoCode;
         $headers = $this->getRequestHeaders();
@@ -102,7 +101,7 @@ class StorePaymentMethodLightningNetwork extends AbstractStorePaymentMethodClien
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
