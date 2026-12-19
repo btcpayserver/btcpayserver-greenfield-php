@@ -71,6 +71,15 @@ and all list/create endpoints such as `Invoice::getAllInvoices()` /
 
 ## Other changes
 
+- `Invoice::createInvoice()` accepts two new optional arguments:
+  `?InvoiceReceiptOptions $receiptOptions = null` (customize the public
+  receipt: `enabled`, `showQR`, `showPayments`, `publicReceiptExpiration`
+  via `InvoiceReceiptOptions::create(...)`) and
+  `?array $additionalSearchTerms = null`.
+- `Invoice::getPaymentMethods(string $invoiceId, bool $includeSensitive = false,
+  bool $onlyAccountedPayments = true)` accepts the two documented filter
+  arguments; they are always sent as query parameters
+  (`?includeSensitive=false&onlyAccountedPayments=true`).
 - `StoreRate::getSettings(string $storeId, string $rateSource = 'primary')` and
   `StoreRate::updateSettings(..., string $rateSource = 'primary')` accept an
   optional `$rateSource` (`primary` or `fallback`) to read/update fallback rate
