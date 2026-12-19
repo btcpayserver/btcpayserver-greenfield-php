@@ -146,7 +146,7 @@ class ApiKey extends AbstractClient
     /**
      * Revokes the current API key.
      */
-    public function revokeCurrentApiKey(): bool
+    public function revokeCurrentApiKey(): void
     {
         $url = $this->getApiUrl() . 'api-keys/current';
         $headers = $this->getRequestHeaders();
@@ -154,7 +154,7 @@ class ApiKey extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
@@ -163,7 +163,7 @@ class ApiKey extends AbstractClient
     /**
      * Revokes an API key for current user.
      */
-    public function revokeApiKey(string $apiKey): bool
+    public function revokeApiKey(string $apiKey): void
     {
         $url = $this->getApiUrl() . 'api-keys/' . urlencode($apiKey);
         $headers = $this->getRequestHeaders();
@@ -171,7 +171,7 @@ class ApiKey extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
@@ -181,7 +181,7 @@ class ApiKey extends AbstractClient
     /**
      * Revokes the API key of target user.
      */
-    public function revokeApiKeyForUser(string $idOrMail, string $apiKey): bool
+    public function revokeApiKeyForUser(string $idOrMail, string $apiKey): void
     {
         $url = $this->getApiUrl() . 'users/' . urlencode($idOrMail) . '/api-keys/' . urlencode($apiKey) ;
         $headers = $this->getRequestHeaders();
@@ -189,7 +189,7 @@ class ApiKey extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

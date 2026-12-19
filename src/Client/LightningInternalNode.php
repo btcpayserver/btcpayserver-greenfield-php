@@ -30,7 +30,7 @@ class LightningInternalNode extends AbstractClient
         }
     }
 
-    public function connectToLightningNode(string $cryptoCode, ?string $nodeURI): bool
+    public function connectToLightningNode(string $cryptoCode, ?string $nodeURI): void
     {
         $url = $this->getApiUrl() . 'server/lightning/' .
                     urlencode($cryptoCode) . '/connect';
@@ -48,7 +48,7 @@ class LightningInternalNode extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
@@ -78,7 +78,7 @@ class LightningInternalNode extends AbstractClient
         string $nodeURI,
         string $channelAmount,
         int $feeRate
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'server/lightning/' .
                     urlencode($cryptoCode) . '/channels';
 
@@ -97,7 +97,7 @@ class LightningInternalNode extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

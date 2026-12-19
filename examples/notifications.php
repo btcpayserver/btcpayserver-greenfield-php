@@ -59,7 +59,7 @@ class Notifications
 
         try {
             $client = new Notification($this->host, $this->apiKey);
-            var_dump($client->removeNotification($id));
+            $client->removeNotification($id);
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }

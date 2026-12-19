@@ -70,13 +70,12 @@ class StorePaymentMethod extends AbstractClient
      * @param string $storeId
      * @param string $paymentMethod Payment method e.g. BTC, BTC-LightningNetwork
      *
-     * @return bool
      */
-    public function removePaymentMethod(string $storeId, string $paymentMethod): bool
+    public function removePaymentMethod(string $storeId, string $paymentMethod): void
     {
         $paymentType = $this->determinePaymentType($paymentMethod);
         $pmObject = $this->getInstance($paymentType['type']);
-        return $pmObject->removePaymentMethod($storeId, $paymentType['code']);
+        $pmObject->removePaymentMethod($storeId, $paymentType['code']);
     }
 
     /**
