@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\StoreOnChainWallet;
+use BTCPayServer\Client\StoreOnChainWalletClient;
 
 class StoreOnChainWallets
 {
@@ -22,7 +22,7 @@ class StoreOnChainWallets
         $cryptoCode = 'BTC';
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->getStoreOnChainWalletOverview(
                 $this->storeId,
                 $cryptoCode
@@ -37,7 +37,7 @@ class StoreOnChainWallets
         $cryptoCode = 'BTC';
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->createStoreOnchainWallet(
                 $this->storeId,
                 $cryptoCode
@@ -53,7 +53,7 @@ class StoreOnChainWallets
         $blockTarget = 2;
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->getStoreOnChainWalletFeeRate(
                 $this->storeId,
                 $cryptoCode,
@@ -70,7 +70,7 @@ class StoreOnChainWallets
         $forceGenerate = 'true';
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->getStoreOnChainWalletAddress(
                 $this->storeId,
                 $cryptoCode,
@@ -86,7 +86,7 @@ class StoreOnChainWallets
         $cryptoCode = 'BTC';
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->unReserveLastStoreOnChainWalletAddress(
                 $this->storeId,
                 $cryptoCode
@@ -104,7 +104,7 @@ class StoreOnChainWallets
         $limit = 100;
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->getStoreOnChainWalletTransactions(
                 $this->storeId,
                 $cryptoCode,
@@ -129,7 +129,7 @@ class StoreOnChainWallets
         $selectedInupts = [];
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->createStoreOnChainWalletTransaction(
                 $this->storeId,
                 $cryptoCode,
@@ -152,7 +152,7 @@ class StoreOnChainWallets
         $transactionId = 'c7f4571bd21c119ca1f151ccfc82c30c6d849e157edb073f5cd6af52fd379886';
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->getStoreOnChainWalletTransaction(
                 $this->storeId,
                 $cryptoCode,
@@ -168,7 +168,7 @@ class StoreOnChainWallets
         $cryptoCode = 'BTC';
 
         try {
-            $client = new StoreOnChainWallet($this->host, $this->apiKey);
+            $client = new StoreOnChainWalletClient($this->host, $this->apiKey);
             var_dump($client->getStoreOnChainWalletUTXOs(
                 $this->storeId,
                 $cryptoCode

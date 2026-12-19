@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\Store;
+use BTCPayServer\Client\StoreClient;
 
 // Fill in with your BTCPay Server data.
 $apiKey = '';
@@ -13,7 +13,7 @@ $updateStoreId = '';
 // Get information about store on BTCPay Server.
 
 try {
-    $client = new Store($host, $apiKey);
+    $client = new StoreClient($host, $apiKey);
     var_dump($client->getStore($storeId));
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();
@@ -21,7 +21,7 @@ try {
 
 // Create a new store.
 try {
-    $client = new Store($host, $apiKey);
+    $client = new StoreClient($host, $apiKey);
     $newStore = $client->createStore('New store', null, 'EUR');
     var_dump($newStore);
 } catch (\Throwable $e) {
@@ -31,7 +31,7 @@ try {
 // Update a store.
 // You need to pass all variables to make sure it does not get reset to defaults if you want to preserve them.
 try {
-    $client = new Store($host, $apiKey);
+    $client = new StoreClient($host, $apiKey);
     var_dump($client->updateStore($updateStoreId, 'Store name CHANGED'));
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();

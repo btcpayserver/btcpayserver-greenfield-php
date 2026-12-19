@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\ApiKey;
+use BTCPayServer\Client\ApiKeyClient;
 
 // Fill in with your BTCPay Server data.
 $apiKey = '';
@@ -12,7 +12,7 @@ $userId = '';
 
 // Get information about store on BTCPay Server.
 try {
-    $client = new ApiKey($host, $apiKey);
+    $client = new ApiKeyClient($host, $apiKey);
     var_dump($client->getCurrent());
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();
