@@ -42,14 +42,14 @@ class PullPayment extends AbstractClient
 
     public function createPullPayment(
         string $storeId,
-        ?string $name = null,
         PreciseNumber $amount,
         string $currency,
         ?int $period,
         ?int $BOLT11Expiration,
-        ?bool $autoApproveClaims = false,
         ?int $startsAt,
         ?int $expiresAt,
+        ?string $name = null,
+        ?bool $autoApproveClaims = false,
         ?array $paymentMethods = null,
         ?string $description = null
     ): ResultPullPayment {
@@ -107,7 +107,7 @@ class PullPayment extends AbstractClient
     public function approvePayout(
         string $payoutId,
         int $revision,
-        ?string $rateRule
+        ?string $rateRule = null
     ): PullPaymentPayout {
         $url = $this->getApiUrl() . 'payouts/' . urlencode($payoutId);
 

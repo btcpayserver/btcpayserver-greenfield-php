@@ -21,15 +21,15 @@ resolves the store from the invoice / pull payment / payout / webhook id. The
 | `Invoice` | `markInvoiceStatus(string $storeId, string $invoiceId, string $markAs)` | `markInvoiceStatus(string $invoiceId, string $markAs)` |
 | `Invoice` | `refundInvoice(string $storeId, string $invoiceId, ...)` | `refundInvoice(string $invoiceId, ...)` |
 | `PullPayment` | `archivePullPayment(string $storeId, string $pullPaymentId)` | `archivePullPayment(string $pullPaymentId)` |
-| `PullPayment` | `approvePayout(string $storeId, string $payoutId, int $revision, ?string $rateRule)` | `approvePayout(string $payoutId, int $revision, ?string $rateRule)` |
+| `PullPayment` | `approvePayout(string $storeId, string $payoutId, int $revision, ?string $rateRule)` | `approvePayout(string $payoutId, int $revision, ?string $rateRule = null)` |
 | `PullPayment` | `cancelPayout(string $storeId, string $payoutId)` | `cancelPayout(string $payoutId)` |
 | `PullPayment` | `markPayoutAsPaid(string $storeId, string $payoutId)` | `markPayoutAsPaid(string $payoutId)` |
 | `Webhook` | `getWebhook(string $storeId, string $webhookId)` | `getWebhook(string $webhookId)` |
-| `Webhook` | `getLatestDeliveries(string $storeId, string $webhookId, string $count)` | `getLatestDeliveries(string $webhookId, string $count)` |
+| `Webhook` | `getLatestDeliveries(string $storeId, string $webhookId, string $count)` | `getLatestDeliveries(string $webhookId, int $count = 100)` |
 | `Webhook` | `getDelivery(string $storeId, string $webhookId, string $deliveryId)` | `getDelivery(string $webhookId, string $deliveryId)` |
 | `Webhook` | `getDeliveryRequest(string $storeId, string $webhookId, string $deliveryId)` | `getDeliveryRequest(string $webhookId, string $deliveryId)` |
 | `Webhook` | `redeliverDelivery(string $storeId, string $webhookId, string $deliveryId)` | `redeliverDelivery(string $webhookId, string $deliveryId)` |
-| `Webhook` | `updateWebhook(string $storeId, string $url, string $webhookId, ?array $specificEvents, ...)` | `updateWebhook(string $url, string $webhookId, ?array $specificEvents, ...)` |
+| `Webhook` | `updateWebhook(string $storeId, string $url, string $webhookId, ?array $specificEvents, bool $enabled = true, bool $automaticRedelivery = true, ?string $secret = null)` | `updateWebhook(string $webhookId, string $url, ?array $specificEvents, bool $enabled = true, bool $automaticRedelivery = true, ?string $secret = null)` |
 | `Webhook` | `deleteWebhook(string $storeId, string $webhookId)` | `deleteWebhook(string $webhookId)` |
 
 Example:
@@ -42,6 +42,17 @@ $invoiceClient->refundInvoice($storeId, $invoiceId);
 // 3.0
 $invoice = $invoiceClient->getInvoice($invoiceId);
 $invoiceClient->refundInvoice($invoiceId);
+```
+
+`Webhook::updateWebhook()` also changed its parameter order — `$webhookId`
+is now the first argument and `$url` the second:
+
+```php
+// 2.x
+$client->updateWebhook($storeId, $webhookUrl, $webhookId, $specificEvents);
+
+// 3.0
+$client->updateWebhook($webhookId, $webhookUrl, $specificEvents);
 ```
 
 ### Important: PHP does not reject extra positional arguments
@@ -61,13 +72,56 @@ Review **all** call sites of the methods in the table above before deploying
 3.0, e.g.:
 
 ```
-grep -rnE -- "->(updateInvoice|getInvoice|getPaymentMethods|markInvoiceStatus|refundInvoice|archivePullPayment|approvePayout|cancelPayout|markPayoutAsPaid|getWebhook|getLatestDeliveries|getDelivery|getDeliveryRequest|redeliverDelivery|updateWebhook|deleteWebhook)\(" .
+grep -rnE -- "->(updateInvoice|getInvoice|getPaymentMethods|markInvoiceStatus|refundInvoice|createPullPayment|archivePullPayment|approvePayout|cancelPayout|markPayoutAsPaid|getWebhook|getLatestDeliveries|getDelivery|getDeliveryRequest|redeliverDelivery|updateWebhook|deleteWebhook)\(" .
 ```
 
 Methods that still require `$storeId` (unchanged in 3.0): `Webhook::getStoreWebhooks()`,
 `Webhook::createWebhook()`, `StoreRate::getSettings()`, `StoreRate::updateSettings()`,
 and all list/create endpoints such as `Invoice::getAllInvoices()` /
 `Invoice::createInvoice()`.
+
+## Signature cleanups in 3.0
+
+- `Webhook::updateWebhook()`: `$webhookId` is now the first argument, `$url`
+  the second (see above).
+- `Webhook::getLatestDeliveries()`: `$count` is now `int` and defaults to `100`
+  (the BTCPay Server default and maximum).
+- `PullPayment::approvePayout()`: `$rateRule` now defaults to `null`.
+- `PullPayment::createPullPayment()`: parameters reordered so required
+  arguments come first and optional ones last (fixes the PHP 8.4
+  "optional parameter declared before required parameter" deprecations):
+
+  ```php
+  // 2.x
+  createPullPayment(
+      string $storeId,
+      ?string $name = null,
+      PreciseNumber $amount,
+      string $currency,
+      ?int $period,
+      ?int $BOLT11Expiration,
+      ?bool $autoApproveClaims = false,
+      ?int $startsAt,
+      ?int $expiresAt,
+      ?array $paymentMethods = null,
+      ?string $description = null
+  )
+
+  // 3.0
+  createPullPayment(
+      string $storeId,
+      PreciseNumber $amount,
+      string $currency,
+      ?int $period,
+      ?int $BOLT11Expiration,
+      ?int $startsAt,
+      ?int $expiresAt,
+      ?string $name = null,
+      ?bool $autoApproveClaims = false,
+      ?array $paymentMethods = null,
+      ?string $description = null
+  )
+  ```
 
 ## Other changes
 
