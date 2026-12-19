@@ -94,13 +94,13 @@ class LightningStores
         }
     }
 
-    public function getInvoice()
+    public function getLightningInvoice()
     {
         $id = '';
 
         try {
             $client = new LightningStore($this->host, $this->apiKey);
-            var_dump($client->getInvoice(
+            var_dump($client->getLightningInvoice(
                 $this->cryptoCode,
                 $this->storeId,
                 $id
@@ -155,6 +155,6 @@ $node = new LightningStores();
 //$node->getChannels();
 //$node->openChannel();
 //$node->getDepositAddress();
-//$node->getInvoice();
+//$node->getLightningInvoice();
 //$node->payLightningInvoice();
 //$node->createLightningInvoice();

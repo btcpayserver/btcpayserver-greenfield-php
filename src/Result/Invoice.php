@@ -36,6 +36,53 @@ class Invoice extends AbstractResult
         return PreciseNumber::parseString($this->getData()['amount']);
     }
 
+    public function getPaidAmount(): PreciseNumber
+    {
+        return PreciseNumber::parseString($this->getData()['paidAmount'] ?? '0');
+    }
+
+    /**
+     * Alias of getPaidAmount(): the total amount the customer has paid.
+     */
+    public function totalAmountPaid(): PreciseNumber
+    {
+        return $this->getPaidAmount();
+    }
+
+    /**
+     * True when the invoice is settled or processing and the paid amount
+     * covers the invoice amount. Unlike isSettled(), this checks the actual
+     * paid amount, so an invoice manually marked as settled while underpaid
+     * returns false.
+     */
+    public function isFullyPaid(): bool
+    {
+        $status = $this->getStatus();
+        if ($status !== self::STATUS_SETTLED && $status !== self::STATUS_PROCESSING) {
+            return false;
+        }
+
+        $paid = $this->totalAmountPaid()->__toString();
+        $amount = $this->getAmount()->__toString();
+        $precision = max($this->decimalPlaces($paid), $this->decimalPlaces($amount));
+
+        return bccomp($paid, $amount, $precision) >= 0;
+    }
+
+    /**
+     * Number of digits after the decimal point so bccomp() compares the full
+     * precision of both values instead of truncating to a fixed scale.
+     */
+    private function decimalPlaces(string $value): int
+    {
+        $decimalPoint = strpos($value, '.');
+        if ($decimalPoint === false) {
+            return 0;
+        }
+
+        return strlen($value) - $decimalPoint - 1;
+    }
+
     public function getCurrency(): string
     {
         return $this->getData()['currency'];
@@ -61,9 +108,9 @@ class Invoice extends AbstractResult
         return $this->getData()['expirationTime'];
     }
 
-    public function getMonitoringTime(): int
+    public function getMonitoringExpiration(): int
     {
-        return $this->getData()['monitoringTime'];
+        return $this->getData()['monitoringExpiration'];
     }
 
     public function isArchived(): bool
