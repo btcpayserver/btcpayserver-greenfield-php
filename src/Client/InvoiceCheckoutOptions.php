@@ -26,7 +26,7 @@ class InvoiceCheckoutOptions
     /** @var int */
     protected $monitoringMinutes;
 
-    /** @var int */
+    /** @var float */
     protected $paymentTolerance;
 
     /** @var string */
@@ -43,7 +43,7 @@ class InvoiceCheckoutOptions
         ?array $paymentMethods,
         ?int $expirationMinutes,
         ?int $monitoringMinutes,
-        ?int $paymentTolerance,
+        ?float $paymentTolerance,
         ?string $redirectURL,
         ?bool $redirectAutomatically,
         ?string $defaultLanguage
@@ -113,12 +113,12 @@ class InvoiceCheckoutOptions
         return $this;
     }
 
-    public function getPaymentTolerance(): ?int
+    public function getPaymentTolerance(): ?float
     {
         return $this->paymentTolerance;
     }
 
-    public function setPaymentTolerance(?int $paymentTolerance): self
+    public function setPaymentTolerance(?float $paymentTolerance): self
     {
         $this->paymentTolerance = $paymentTolerance;
         return $this;

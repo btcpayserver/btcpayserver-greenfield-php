@@ -129,7 +129,7 @@ class LightningStore extends AbstractClient
         }
     }
 
-    public function getInvoice(
+    public function getLightningInvoice(
         string $cryptoCode,
         string $storeId,
         string $id

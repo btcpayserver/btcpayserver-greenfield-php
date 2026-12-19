@@ -4,50 +4,52 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Result;
 
+use BTCPayServer\Util\PreciseNumber;
+
 class StoreOnChainWalletTransaction extends AbstractResult
 {
-    public function getDestinations(): StoreOnChainWalletTransactionDestinationList
+    public function getTransactionHash(): string
     {
-        $data = $this->getData();
-        return new StoreOnChainWalletTransactionDestinationList($data['destinations']);
+        return $this->getData()['transactionHash'];
     }
 
-    public function getFeeRate(): StoreOnChainWalletFeeRate
+    public function getComment(): string
     {
-        $data = $this->getData();
-        return new StoreOnChainWalletFeeRate($data['feeRate']);
+        return $this->getData()['comment'];
     }
 
-    public function proceedWithPayjoin(): bool
+    public function getLabels(): array
     {
-        $data = $this->getData();
-        return $data['proceedWithPayjoin'];
+        return $this->getData()['labels'];
     }
 
-    public function proceedWithBroadcast(): bool
+    public function getAmount(): PreciseNumber
     {
-        $data = $this->getData();
-        return $data['proceedWithBroadcast'];
+        return PreciseNumber::parseString($this->getData()['amount']);
     }
 
-    public function noChange(): bool
+    public function getBlockHash(): ?string
     {
-        $data = $this->getData();
-        return $data['noChange'];
+        return $this->getData()['blockHash'];
     }
 
-    public function rbf(): bool
+    public function getBlockHeight(): ?int
     {
-        $data = $this->getData();
-        return $data['rbf'];
+        return $this->getData()['blockHeight'];
     }
 
-    /**
-     * @return array strings
-     */
-    public function selectedInputs(): array
+    public function getConfirmations(): int
     {
-        $data = $this->getData();
-        return $data['selectedInputs'];
+        return $this->getData()['confirmations'];
+    }
+
+    public function getTimestamp(): int
+    {
+        return $this->getData()['timestamp'];
+    }
+
+    public function getStatus(): string
+    {
+        return $this->getData()['status'];
     }
 }
