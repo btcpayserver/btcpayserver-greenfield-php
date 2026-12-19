@@ -89,7 +89,7 @@ class PullPayment extends AbstractClient
 
     public function archivePullPayment(
         string $pullPaymentId
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'pull-payments/' . urlencode($pullPaymentId);
 
         $headers = $this->getRequestHeaders();
@@ -98,7 +98,7 @@ class PullPayment extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
@@ -135,7 +135,7 @@ class PullPayment extends AbstractClient
 
     public function cancelPayout(
         string $payoutId
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'payouts/' . urlencode($payoutId);
 
         $headers = $this->getRequestHeaders();
@@ -144,7 +144,7 @@ class PullPayment extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
@@ -152,7 +152,7 @@ class PullPayment extends AbstractClient
 
     public function markPayoutAsPaid(
         string $payoutId
-    ): bool {
+    ): void {
         $url = $this->getApiUrl() . 'payouts/' . urlencode($payoutId) . '/mark-paid';
 
         $headers = $this->getRequestHeaders();
@@ -161,7 +161,7 @@ class PullPayment extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
         if ($response->getStatus() === 200) {
-            return true;
+            return;
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }

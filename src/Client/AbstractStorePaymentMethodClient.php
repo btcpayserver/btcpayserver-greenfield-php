@@ -12,5 +12,5 @@ abstract class AbstractStorePaymentMethodClient extends AbstractClient
     abstract public function getPaymentMethods(string $storeId): array;
     abstract public function getPaymentMethod(string $storeId, string $cryptoCode);
     abstract public function updatePaymentMethod(string $storeId, string $cryptoCode, array $settings);
-    abstract public function removePaymentMethod(string $storeId, string $cryptoCode): bool;
+    abstract public function removePaymentMethod(string $storeId, string $cryptoCode): void;
 }

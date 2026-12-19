@@ -72,9 +72,9 @@ class PullPayments
 
         try {
             $client = new PullPayment($this->host, $this->apiKey);
-            var_dump($client->archivePullPayment(
+            $client->archivePullPayment(
                 $pullPaymentId
-            ));
+            );
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
@@ -86,9 +86,9 @@ class PullPayments
 
         try {
             $client = new PullPayment($this->host, $this->apiKey);
-            var_dump($client->cancelPayout(
+            $client->cancelPayout(
                 $payoutId
-            ));
+            );
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
@@ -100,9 +100,9 @@ class PullPayments
 
         try {
             $client = new PullPayment($this->host, $this->apiKey);
-            var_dump($client->markPayoutAsPaid(
+            $client->markPayoutAsPaid(
                 $payoutId
-            ));
+            );
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }

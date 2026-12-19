@@ -54,7 +54,7 @@ try {
 echo "\n Send an email. \n:";
 try {
     $client = new StoreEmail($host, $apiKey);
-    var_dump($client->sendMail($storeId, $recipient, $subject, $body));
+    $client->sendMail($storeId, $recipient, $subject, $body);
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();
 }

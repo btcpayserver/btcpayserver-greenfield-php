@@ -35,10 +35,10 @@ class LightningInternalNodes
 
         try {
             $client = new LightningInternalNode($this->host, $this->apiKey);
-            var_dump($client->connectToLightningNode(
+            $client->connectToLightningNode(
                 $this->cryptoCode,
                 $nodeURI
-            ));
+            );
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
@@ -64,12 +64,12 @@ class LightningInternalNodes
 
         try {
             $client = new LightningInternalNode($this->host, $this->apiKey);
-            var_dump($client->openChannel(
+            $client->openChannel(
                 $this->cryptoCode,
                 $nodeURI,
                 $channelAmount,
                 $feeRate
-            ));
+            );
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
