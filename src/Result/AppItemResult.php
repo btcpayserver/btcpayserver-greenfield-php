@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BTCPayServer\Result;
+
+class AppItemResult extends AbstractResult
+{
+    public function getId(): string
+    {
+        return $this->getData()['id'];
+    }
+
+    public function getTitle(): string
+    {
+        return $this->getData()['title'];
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->getData()['description'] ?? null;
+    }
+
+    public function getImage(): ?string
+    {
+        return $this->getData()['image'] ?? null;
+    }
+
+    public function getPrice(): ?string
+    {
+        $price = $this->getData()['price'] ?? null;
+
+        return $price === null ? null : (string) $price;
+    }
+
+    public function getPriceType(): ?string
+    {
+        return $this->getData()['priceType'] ?? null;
+    }
+
+    public function getBuyButtonText(): ?string
+    {
+        return $this->getData()['buyButtonText'] ?? null;
+    }
+
+    public function getInventory(): ?int
+    {
+        return $this->getData()['inventory'] ?? null;
+    }
+
+    public function isDisabled(): bool
+    {
+        return (bool) ($this->getData()['disabled'] ?? false);
+    }
+}
