@@ -238,6 +238,17 @@ Real boolean helpers are unchanged, e.g.
   invoice is settled/processing **and** `paidAmount` covers `amount` (compared
   with dynamic decimal precision) — a manually marked invoice that is actually
   underpaid returns false.
+- `InvoiceClient::createInvoice()` accepts two new optional arguments:
+  `?InvoiceReceiptOptions $receiptOptions = null` (customize the public
+  receipt: `enabled`, `showQR`, `showPayments`, `publicReceiptExpiration`
+  via `InvoiceReceiptOptions::create(...)`). `publicReceiptExpiration` is an
+  integer number of whole days (0 = indefinite, max 36500); null falls back to
+  the store setting (BTCPay Server default for stores: 90 days).
+  `?array $additionalSearchTerms = null`.
+- `InvoiceClient::getPaymentMethods(string $invoiceId, bool $includeSensitive = false,
+  bool $onlyAccountedPayments = true)` accepts the two documented filter
+  arguments; they are always sent as query parameters
+  (`?includeSensitive=false&onlyAccountedPayments=true`).
 - `StoreRateClient::getSettings(string $storeId, string $rateSource = 'primary')` and
   `StoreRateClient::updateSettings(..., string $rateSource = 'primary')` accept an
   optional `$rateSource` (`primary` or `fallback`) to read/update fallback rate
