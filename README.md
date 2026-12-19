@@ -23,6 +23,11 @@ Methods that return a Unix timestamp always end with `Timestamp` like `getReceiv
 - Getters and setters
 - Expand beyond the eCommerce related API calls and make this library 100% complete.
 
+## Testing
+Run the offline unit tests with `composer test` (or `vendor/bin/phpunit --testsuite unit`).
+The integration tests in `tests/LightningInternalNodeTest.php` require a live BTCPay Server
+and a `tests/.env` file (see `tests/.env.example`).
+
 ## How to use with composer
 
 ```

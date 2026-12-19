@@ -14,7 +14,7 @@ final class WebhookTest extends TestCase
     /**
      * @dataProvider deliveryCounts
      */
-    public function testLatestDeliveriesKeepsCountAsSingleQueryParameter(string $count): void
+    public function testLatestDeliveriesSendsCountAsSingleQueryParameter(int $count): void
     {
         $httpClient = $this->createMock(ClientInterface::class);
         $httpClient->expects($this->once())->method('request')->with(
@@ -25,7 +25,7 @@ final class WebhookTest extends TestCase
                     strtok($url, '?')
                 );
                 parse_str(parse_url($url, PHP_URL_QUERY), $query);
-                $this->assertSame(['count' => $count], $query);
+                $this->assertSame(['count' => (string) $count], $query);
                 return true;
             }),
             $this->anything()
@@ -38,10 +38,23 @@ final class WebhookTest extends TestCase
     public function deliveryCounts(): array
     {
         return [
-            'numeric count' => ['5'],
-            'injected parameter' => ['5&take=100'],
-            'fragment delimiter' => ['5#fragment'],
+            'minimum count' => [1],
+            'arbitrary count' => [5],
+            'server maximum count' => [100],
         ];
+    }
+
+    public function testLatestDeliveriesDefaultsToServerDefaultCount(): void
+    {
+        $httpClient = $this->createMock(ClientInterface::class);
+        $httpClient->expects($this->once())->method('request')->with(
+            'GET',
+            'https://example.com/api/v1/webhooks/webhook-id/deliveries?count=100',
+            $this->anything()
+        )->willReturn(new Response(200, '[]', []));
+        $webhookClient = new Webhook('https://example.com', 'api-key', $httpClient);
+
+        $this->assertSame([], $webhookClient->getLatestDeliveries('webhook-id')->all());
     }
 
     public function testUpdateWebhookRejectsEmptySecretBeforeSendingRequest(): void
@@ -53,7 +66,7 @@ final class WebhookTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument $secret');
 
-        $webhookClient->updateWebhook('https://merchant.example/webhook', 'webhook-id', null, true, true, '');
+        $webhookClient->updateWebhook('webhook-id', 'https://merchant.example/webhook', null, true, true, '');
     }
 
     /**
@@ -73,7 +86,7 @@ final class WebhookTest extends TestCase
         )->willReturn(new Response(200, '{"id":"webhook-id"}', []));
         $webhookClient = new Webhook('https://example.com', 'api-key', $httpClient);
 
-        $result = $webhookClient->updateWebhook('https://merchant.example/webhook', 'webhook-id', null, true, true, $secret);
+        $result = $webhookClient->updateWebhook('webhook-id', 'https://merchant.example/webhook', null, true, true, $secret);
 
         $this->assertSame('webhook-id', $result->getId());
     }

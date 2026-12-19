@@ -47,9 +47,17 @@ class Webhook extends AbstractClient
         }
     }
 
-    public function getLatestDeliveries(string $webhookId, string $count): WebhookDeliveryList
+    /**
+     * Get the latest deliveries for a webhook.
+     *
+     * @param string $webhookId
+     * @param int $count Number of latest deliveries to fetch; BTCPay Server default and maximum is 100.
+     * @return WebhookDeliveryList
+     * @throws \JsonException
+     */
+    public function getLatestDeliveries(string $webhookId, int $count = 100): WebhookDeliveryList
     {
-        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId) . '/deliveries?count=' . urlencode($count);
+        $url = $this->getApiUrl() . 'webhooks/' . urlencode($webhookId) . '/deliveries?count=' . $count;
         $headers = $this->getRequestHeaders();
         $method = 'GET';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -170,19 +178,21 @@ class Webhook extends AbstractClient
     /**
      * Updates an existing webhook.
      *
-     * Important: due to a bug in BTCPay Server versions <= 1.6.3.0 you need
-     * to pass the $secret explicitly as it would overwrite your existing secret
-     * otherwise. On newer versions BTCPay Server >= 1.6.4.0, if you do NOT set
-     * a secret it won't change it and everything will continue to work.
+     * Passing null for $secret preserves the existing webhook secret; pass a
+     * non-empty string to replace it.
      *
-     * @see https://github.com/btcpayserver/btcpayserver/issues/4010
-     *
+     * @param string $webhookId
+     * @param string $url
+     * @param array<int, string>|null $specificEvents Pass null for all events, or a non-empty list of event names.
+     * @param bool $enabled
+     * @param bool $automaticRedelivery
+     * @param string|null $secret
      * @return ResultWebhook
      * @throws \JsonException
      */
     public function updateWebhook(
-        string $url,
         string $webhookId,
+        string $url,
         ?array $specificEvents,
         bool $enabled = true,
         bool $automaticRedelivery = true,
