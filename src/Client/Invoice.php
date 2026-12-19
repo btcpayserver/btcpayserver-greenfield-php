@@ -72,13 +72,10 @@ class Invoice extends AbstractClient
     }
 
     public function updateInvoice(
-        string $storeId,
         string $invoiceId,
         ?array $metaData = null
     ): ResultInvoice {
-        $url = $this->getApiUrl() . 'stores/' . urlencode(
-            $storeId
-        ) . '/invoices/' . urlencode($invoiceId);
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId);
         $headers = $this->getRequestHeaders();
         $method = 'PUT';
 
@@ -101,10 +98,9 @@ class Invoice extends AbstractClient
     }
 
     public function getInvoice(
-        string $storeId,
         string $invoiceId
     ): ResultInvoice {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/invoices/' . urlencode($invoiceId);
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId);
         $headers = $this->getRequestHeaders();
         $method = 'GET';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -229,11 +225,10 @@ class Invoice extends AbstractClient
     /**
      * @return InvoicePaymentMethod[]
      */
-    public function getPaymentMethods(string $storeId, string $invoiceId): array
+    public function getPaymentMethods(string $invoiceId): array
     {
         $method = 'GET';
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/invoices/'
-            . urlencode($invoiceId) . '/payment-methods';
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId) . '/payment-methods';
         $headers = $this->getRequestHeaders();
         $response = $this->getHttpClient()->request($method, $url, $headers);
 
@@ -261,9 +256,9 @@ class Invoice extends AbstractClient
      * @see https://docs.btcpayserver.org/API/Greenfield/v1/#operation/Invoices_MarkInvoiceStatus
      * @throws \JsonException
      */
-    public function markInvoiceStatus(string $storeId, string $invoiceId, string $markAs): ResultInvoice
+    public function markInvoiceStatus(string $invoiceId, string $markAs): ResultInvoice
     {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/invoices/' . urlencode($invoiceId) . '/status';
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId) . '/status';
         $headers = $this->getRequestHeaders();
         $method = 'POST';
 
@@ -292,7 +287,6 @@ class Invoice extends AbstractClient
      * @throws \JsonException
      */
     public function refundInvoice(
-        string $storeId,
         string $invoiceId,
         ?string $refundVariant = 'CurrentRate',
         ?string $paymentMethod = 'BTC',
@@ -302,7 +296,7 @@ class Invoice extends AbstractClient
         ?PreciseNumber $customAmount = null,
         ?string $customCurrency = null
     ): ResultPullPayment {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/invoices/' . urlencode($invoiceId) . '/refund';
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId) . '/refund';
         $headers = $this->getRequestHeaders();
         $method = 'POST';
 

@@ -10,9 +10,9 @@ use BTCPayServer\Util\PreciseNumber;
 
 class StoreRate extends AbstractClient
 {
-    public function getSettings(string $storeId): StoreRateSettings
+    public function getSettings(string $storeId, string $rateSource = 'primary'): StoreRateSettings
     {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/rates/configuration';
+        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/rates/configuration/' . urlencode($rateSource);
         $headers = $this->getRequestHeaders();
         $method = 'GET';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -29,9 +29,10 @@ class StoreRate extends AbstractClient
         PreciseNumber $spread,
         bool $isCustomScript,
         string $preferredSource,
-        ?string $effectiveScript = null
+        ?string $effectiveScript = null,
+        string $rateSource = 'primary'
     ): StoreRateSettings {
-        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/rates/configuration';
+        $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/rates/configuration/' . urlencode($rateSource);
         $headers = $this->getRequestHeaders();
         $method = 'PUT';
 

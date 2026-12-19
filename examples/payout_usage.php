@@ -73,7 +73,6 @@ class PullPayments
         try {
             $client = new PullPayment($this->host, $this->apiKey);
             var_dump($client->archivePullPayment(
-                $this->storeId,
                 $pullPaymentId
             ));
         } catch (\Throwable $e) {
@@ -88,7 +87,6 @@ class PullPayments
         try {
             $client = new PullPayment($this->host, $this->apiKey);
             var_dump($client->cancelPayout(
-                $this->storeId,
                 $payoutId
             ));
         } catch (\Throwable $e) {
@@ -103,7 +101,6 @@ class PullPayments
         try {
             $client = new PullPayment($this->host, $this->apiKey);
             var_dump($client->markPayoutAsPaid(
-                $this->storeId,
                 $payoutId
             ));
         } catch (\Throwable $e) {
@@ -117,7 +114,6 @@ class PullPayments
         try {
             $client = new PullPayment($this->host, $this->apiKey);
             var_dump($client->approvePayout(
-                $this->storeId,
                 $payoutId,
                 0,
                 null

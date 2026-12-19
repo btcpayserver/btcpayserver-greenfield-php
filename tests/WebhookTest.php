@@ -21,7 +21,7 @@ final class WebhookTest extends TestCase
             'GET',
             $this->callback(function (string $url) use ($count): bool {
                 $this->assertSame(
-                    'https://example.com/api/v1/stores/store-id/webhooks/webhook-id/deliveries',
+                    'https://example.com/api/v1/webhooks/webhook-id/deliveries',
                     strtok($url, '?')
                 );
                 parse_str(parse_url($url, PHP_URL_QUERY), $query);
@@ -32,7 +32,7 @@ final class WebhookTest extends TestCase
         )->willReturn(new Response(200, '[]', []));
         $webhookClient = new Webhook('https://example.com', 'api-key', $httpClient);
 
-        $this->assertSame([], $webhookClient->getLatestDeliveries('store-id', 'webhook-id', $count)->all());
+        $this->assertSame([], $webhookClient->getLatestDeliveries('webhook-id', $count)->all());
     }
 
     public function deliveryCounts(): array
@@ -53,7 +53,7 @@ final class WebhookTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument $secret');
 
-        $webhookClient->updateWebhook('store-id', 'https://merchant.example/webhook', 'webhook-id', null, true, true, '');
+        $webhookClient->updateWebhook('https://merchant.example/webhook', 'webhook-id', null, true, true, '');
     }
 
     /**
@@ -64,7 +64,7 @@ final class WebhookTest extends TestCase
         $httpClient = $this->createMock(ClientInterface::class);
         $httpClient->expects($this->once())->method('request')->with(
             'PUT',
-            'https://example.com/api/v1/stores/store-id/webhooks/webhook-id',
+            'https://example.com/api/v1/webhooks/webhook-id',
             $this->anything(),
             $this->callback(function (string $body) use ($secret): bool {
                 $data = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
@@ -73,7 +73,7 @@ final class WebhookTest extends TestCase
         )->willReturn(new Response(200, '{"id":"webhook-id"}', []));
         $webhookClient = new Webhook('https://example.com', 'api-key', $httpClient);
 
-        $result = $webhookClient->updateWebhook('store-id', 'https://merchant.example/webhook', 'webhook-id', null, true, true, $secret);
+        $result = $webhookClient->updateWebhook('https://merchant.example/webhook', 'webhook-id', null, true, true, $secret);
 
         $this->assertSame('webhook-id', $result->getId());
     }

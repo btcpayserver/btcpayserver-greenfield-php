@@ -97,7 +97,7 @@ class WebhookExample
         // See: https://docs.btcpayserver.org/API/Greenfield/v1/#tag/Webhooks/paths/InvoiceCreated/post
         try {
             $client = new Invoice($this->host, $this->apiKey);
-            $invoice = $client->getInvoice($this->storeId, $payload->invoiceId);
+            $invoice = $client->getInvoice($payload->invoiceId);
         } catch (\Throwable $e) {
             fwrite($myfile, "Error: " . $e->getMessage());
             throw $e;
@@ -155,7 +155,7 @@ class WebhookExample
 
         try {
             $client = new \BTCPayServer\Client\Webhook($this->host, $this->apiKey);
-            var_dump($client->updateWebhook($this->storeId, $url, $this->webhookId, $specificEvents));
+            var_dump($client->updateWebhook($url, $this->webhookId, $specificEvents));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
@@ -165,7 +165,7 @@ class WebhookExample
     {
         try {
             $client = new \BTCPayServer\Client\Webhook($this->host, $this->apiKey);
-            var_dump($client->getWebhook($this->storeId, $this->webhookId));
+            var_dump($client->getWebhook($this->webhookId));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
         }
