@@ -87,13 +87,13 @@ class LightningInternalNodes
         }
     }
 
-    public function getInvoice()
+    public function getLightningInvoice()
     {
         $id = '';
 
         try {
             $client = new LightningInternalNode($this->host, $this->apiKey);
-            var_dump($client->getInvoice(
+            var_dump($client->getLightningInvoice(
                 $this->cryptoCode,
                 $id
             ));
@@ -145,6 +145,6 @@ $node = new LightningInternalNodes();
 //$node->getChannels();
 //$node->openChannel();
 //$node->getDepositAddress();
-//$node->getInvoice();
+//$node->getLightningInvoice();
 //$node->payLightningInvoice();
 //$node->createLightningInvoice();

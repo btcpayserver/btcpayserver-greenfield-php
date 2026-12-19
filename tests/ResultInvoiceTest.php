@@ -1,0 +1,90 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BTCPayServer\Tests;
+
+use BTCPayServer\Result\Invoice;
+use PHPUnit\Framework\TestCase;
+
+final class ResultInvoiceTest extends TestCase
+{
+    /**
+     * @param array<string, mixed> $overrides
+     */
+    private function createInvoice(array $overrides = []): Invoice
+    {
+        return new Invoice(array_merge([
+            'id' => 'invoice-id',
+            'storeId' => 'store-id',
+            'amount' => '10.00',
+            'paidAmount' => '10.00',
+            'currency' => 'USD',
+            'type' => 'Standard',
+            'checkoutLink' => 'https://example.com/i/invoice-id',
+            'createdTime' => 1700000000,
+            'expirationTime' => 1700000900,
+            'monitoringExpiration' => 1700001800,
+            'status' => Invoice::STATUS_SETTLED,
+            'additionalStatus' => null,
+            'availableStatusesForManualMarking' => [Invoice::STATUS_SETTLED, Invoice::STATUS_INVALID],
+            'archived' => false,
+        ], $overrides));
+    }
+
+    public function testGetMonitoringExpirationReadsMonitoringExpirationField(): void
+    {
+        $invoice = $this->createInvoice(['monitoringExpiration' => 1700001800]);
+
+        $this->assertSame(1700001800, $invoice->getMonitoringExpiration());
+    }
+
+    public function testGetPaidAmountAndTotalAmountPaid(): void
+    {
+        $invoice = $this->createInvoice(['paidAmount' => '3.50']);
+
+        $this->assertSame('3.50', $invoice->getPaidAmount()->__toString());
+        $this->assertSame('3.50', $invoice->totalAmountPaid()->__toString());
+    }
+
+    public function testGetPaidAmountDefaultsToZeroWhenFieldIsMissing(): void
+    {
+        $invoice = new Invoice([
+            'amount' => '10.00',
+            'status' => Invoice::STATUS_NEW,
+        ]);
+
+        $this->assertSame('0', $invoice->getPaidAmount()->__toString());
+    }
+
+    /**
+     * @dataProvider fullyPaidCases
+     */
+    public function testIsFullyPaid(string $status, string $paidAmount, bool $expected): void
+    {
+        $invoice = $this->createInvoice([
+            'amount' => '10.00',
+            'paidAmount' => $paidAmount,
+            'status' => $status,
+        ]);
+
+        $this->assertSame($expected, $invoice->isFullyPaid());
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: string, 2: bool}>
+     */
+    public function fullyPaidCases(): array
+    {
+        return [
+            'settled exact' => [Invoice::STATUS_SETTLED, '10.00', true],
+            'settled overpaid' => [Invoice::STATUS_SETTLED, '10.01', true],
+            'settled underpaid' => [Invoice::STATUS_SETTLED, '9.99', false],
+            'processing fully paid' => [Invoice::STATUS_PROCESSING, '10.00', true],
+            'processing partially paid' => [Invoice::STATUS_PROCESSING, '5.00', false],
+            'new unpaid' => [Invoice::STATUS_NEW, '0', false],
+            'expired unpaid' => [Invoice::STATUS_EXPIRED, '0', false],
+            'invalid fully paid' => [Invoice::STATUS_INVALID, '10.00', false],
+        ];
+    }
+}

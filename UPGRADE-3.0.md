@@ -69,8 +69,38 @@ Methods that still require `$storeId` (unchanged in 3.0): `Webhook::getStoreWebh
 and all list/create endpoints such as `Invoice::getAllInvoices()` /
 `Invoice::createInvoice()`.
 
+## Other breaking changes in 3.0
+
+- `Health::getHealthStatus()` now returns `Result\Health` instead of a boolean —
+  use `isSynchronized()`:
+
+  ```php
+  // 2.x
+  if ($client->getHealthStatus() === true) { /* ... */ }
+
+  // 3.0
+  if ($client->getHealthStatus()->isSynchronized()) { /* ... */ }
+  ```
+
+- `InvoiceCheckoutOptions::getPaymentTolerance()` / `setPaymentTolerance()` and
+  the `create()` argument now use `float` instead of `int` (the API accepts a
+  percentage with decimals).
+- `Result\Invoice::getMonitoringTime()` was renamed to
+  `getMonitoringExpiration()` and now reads the `monitoringExpiration` field.
+- `LightningStore::getInvoice()` was renamed to `getLightningInvoice()`.
+- `Result\StoreOnChainWalletTransaction` getters now match the API response:
+  new `getTransactionHash()`, `getComment()`, `getLabels()`, `getAmount()`,
+  `getBlockHash()`, `getBlockHeight()`, `getConfirmations()`, `getTimestamp()`,
+  `getStatus()`; removed `getDestinations()`, `getFeeRate()`,
+  `proceedWithPayjoin()`, `proceedWithBroadcast()`, `noChange()`, `rbf()`,
+  `selectedInputs()` (those were request fields, not response fields).
+
 ## Other changes
 
+- `Result\Invoice` gains `getPaidAmount()`, `totalAmountPaid()` (alias of
+  `getPaidAmount()`) and `isFullyPaid()`, which returns true only when the
+  invoice is settled/processing **and** `paidAmount` covers `amount` — a
+  manually marked invoice that is actually underpaid returns false.
 - `StoreRate::getSettings(string $storeId, string $rateSource = 'primary')` and
   `StoreRate::updateSettings(..., string $rateSource = 'primary')` accept an
   optional `$rateSource` (`primary` or `fallback`) to read/update fallback rate
