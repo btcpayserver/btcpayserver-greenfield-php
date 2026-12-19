@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class OfferingList extends AbstractListResult
 {
     /**
-     * @return Offering[]
+     * @return OfferingResult[]
      */
     public function all(): array
     {
         $result = [];
         foreach ($this->getData() as $item) {
-            $result[] = new Offering($item);
+            $result[] = new OfferingResult($item);
         }
         return $result;
     }

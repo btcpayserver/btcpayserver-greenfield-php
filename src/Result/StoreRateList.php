@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class StoreRateList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\StoreRate[]
+     * @return \BTCPayServer\Result\StoreRateResult[]
      */
     public function all(): array
     {
         $storeRates = [];
         foreach ($this->getData() as $rate) {
-            $storeRates[] = new StoreRate($rate);
+            $storeRates[] = new StoreRateResult($rate);
         }
         return $storeRates;
     }

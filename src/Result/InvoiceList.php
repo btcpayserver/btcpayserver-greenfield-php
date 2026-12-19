@@ -7,25 +7,25 @@ namespace BTCPayServer\Result;
 class InvoiceList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\Invoice[]
+     * @return \BTCPayServer\Result\InvoiceResult[]
      */
     public function all(): array
     {
         $invoices = [];
         foreach ($this->getData() as $invoice) {
-            $invoices[] = new \BTCPayServer\Result\Invoice($invoice);
+            $invoices[] = new \BTCPayServer\Result\InvoiceResult($invoice);
         }
         return $invoices;
     }
 
     /**
-     * @return \BTCPayServer\Result\Invoice[]
+     * @return \BTCPayServer\Result\InvoiceResult[]
      */
     public function getInvoicesByStatus(string $status): array
     {
         $r = array_filter(
             $this->all(),
-            function (\BTCPayServer\Result\Invoice $invoice) use ($status) {
+            function (\BTCPayServer\Result\InvoiceResult $invoice) use ($status) {
                 return $invoice->getStatus() === $status;
             }
         );

@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class StoreOnChainWalletTransactionList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\StoreOnChainWalletTransaction[]
+     * @return \BTCPayServer\Result\StoreOnChainWalletTransactionResult[]
      */
     public function all(): array
     {
         $storeWalletTransactions = [];
         foreach ($this->getData() as $storeWalletTransaction) {
-            $storeWalletTransactions[] = new \BTCPayServer\Result\StoreOnChainWalletTransaction($storeWalletTransaction);
+            $storeWalletTransactions[] = new \BTCPayServer\Result\StoreOnChainWalletTransactionResult($storeWalletTransaction);
         }
         return $storeWalletTransactions;
     }

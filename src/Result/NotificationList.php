@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class NotificationList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\Notification[]
+     * @return \BTCPayServer\Result\NotificationResult[]
      */
     public function all(): array
     {
         $notifications = [];
         foreach ($this->getData() as $notification) {
-            $notifications[] = new \BTCPayServer\Result\Notification($notification);
+            $notifications[] = new \BTCPayServer\Result\NotificationResult($notification);
         }
         return $notifications;
     }

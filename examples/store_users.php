@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\StoreUser;
+use BTCPayServer\Client\StoreUserClient;
 
 // Fill in with your BTCPay Server data.
 $apiKey = '';
@@ -13,7 +13,7 @@ $userId = '';
 // List all store users.
 echo "\n List all store users \n";
 try {
-    $client = new StoreUser($host, $apiKey);
+    $client = new StoreUserClient($host, $apiKey);
     var_dump($client->getUsers($storeId));
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();
@@ -22,7 +22,7 @@ try {
 // Add a user to a store.
 echo "\n Add user to a store \n";
 try {
-    $client = new StoreUser($host, $apiKey);
+    $client = new StoreUserClient($host, $apiKey);
     $client->addUser($storeId, $userId, 'Owner');
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();
@@ -31,7 +31,7 @@ try {
 // Delete a user from store.
 echo "\n Delete user form store \n:";
 try {
-    $client = new StoreUser($host, $apiKey);
+    $client = new StoreUserClient($host, $apiKey);
     $client->deleteUser($storeId, $userId);
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();

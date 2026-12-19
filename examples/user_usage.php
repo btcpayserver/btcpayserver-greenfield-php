@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\User;
+use BTCPayServer\Client\UserClient;
 
 class Users
 {
@@ -18,7 +18,7 @@ class Users
     public function getCurrentUserInformation()
     {
         try {
-            $client = new User($this->host, $this->apiKey);
+            $client = new UserClient($this->host, $this->apiKey);
             var_dump($client->getCurrentUserInformation());
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -28,7 +28,7 @@ class Users
     public function deleteCurrentUserProfile()
     {
         try {
-            $client = new User($this->host, $this->apiKey);
+            $client = new UserClient($this->host, $this->apiKey);
             $client->deleteCurrentUserProfile();
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -42,7 +42,7 @@ class Users
         $isAdministrator = false;
 
         try {
-            $client = new User($this->host, $this->apiKey);
+            $client = new UserClient($this->host, $this->apiKey);
             var_dump($client->createUser($email, $password, $isAdministrator));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -52,7 +52,7 @@ class Users
     public function deleteUser($userId)
     {
         try {
-            $client = new User($this->host, $this->apiKey);
+            $client = new UserClient($this->host, $this->apiKey);
             $client->deleteUser($userId);
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -62,7 +62,7 @@ class Users
     public function setUserLock($userId, $toggle)
     {
         try {
-            $client = new User($this->host, $this->apiKey);
+            $client = new UserClient($this->host, $this->apiKey);
             $client->setUserLock($userId, $toggle);
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();

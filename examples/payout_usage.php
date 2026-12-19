@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\PullPayment;
+use BTCPayServer\Client\PullPaymentClient;
 use BTCPayServer\Util\PreciseNumber;
 
 class PullPayments
@@ -23,7 +23,7 @@ class PullPayments
         $includeArchived = true;
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             var_dump($client->getStorePullPayments(
                 $this->storeId,
                 $includeArchived
@@ -46,7 +46,7 @@ class PullPayments
         $paymentMethods = ['BTC-CHAIN'];
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             var_dump(
                 $client->createPullPayment(
                     $this->storeId,
@@ -71,7 +71,7 @@ class PullPayments
         $pullPaymentId = '';
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             $client->archivePullPayment(
                 $pullPaymentId
             );
@@ -85,7 +85,7 @@ class PullPayments
         $payoutId = '';
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             $client->cancelPayout(
                 $payoutId
             );
@@ -99,7 +99,7 @@ class PullPayments
         $payoutId = '';
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             $client->markPayoutAsPaid(
                 $payoutId
             );
@@ -112,7 +112,7 @@ class PullPayments
     {
         $payoutId = '';
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             var_dump($client->approvePayout(
                 $payoutId,
                 0,
@@ -128,7 +128,7 @@ class PullPayments
         $pullPaymentId = '';
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             var_dump($client->getPullPayment(
                 $this->storeId,
                 $pullPaymentId
@@ -144,7 +144,7 @@ class PullPayments
         $includeCancelled = true;
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             var_dump($client->getPayouts(
                 $pullPaymentId,
                 $includeCancelled
@@ -162,7 +162,7 @@ class PullPayments
         $paymentMethod = 'BTC-CHAIN';
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             var_dump($client->createPayout(
                 $pullPaymentId,
                 $destination,
@@ -180,7 +180,7 @@ class PullPayments
         $payoutId = '';
 
         try {
-            $client = new PullPayment($this->host, $this->apiKey);
+            $client = new PullPaymentClient($this->host, $this->apiKey);
             var_dump($client->getPayout(
                 $pullPaymentId,
                 $payoutId

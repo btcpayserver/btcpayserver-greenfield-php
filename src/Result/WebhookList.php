@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class WebhookList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\Webhook[]
+     * @return \BTCPayServer\Result\WebhookResult[]
      */
     public function all(): array
     {
         $webhooks = [];
         foreach ($this->getData() as $webhook) {
-            $webhooks[] = new \BTCPayServer\Result\Webhook($webhook);
+            $webhooks[] = new \BTCPayServer\Result\WebhookResult($webhook);
         }
         return $webhooks;
     }

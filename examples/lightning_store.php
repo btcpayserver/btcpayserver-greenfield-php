@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\LightningStore;
+use BTCPayServer\Client\LightningStoreClient;
 
 class LightningStores
 {
@@ -22,7 +22,7 @@ class LightningStores
     public function getNodeInformation()
     {
         try {
-            $client = new LightningStore($this->host, $this->apiKey);
+            $client = new LightningStoreClient($this->host, $this->apiKey);
             var_dump($client->getNodeInformation(
                 $this->cryptoCode,
                 $this->storeId
@@ -37,7 +37,7 @@ class LightningStores
         $nodeURI = null;
 
         try {
-            $client = new LightningStore($this->host, $this->apiKey);
+            $client = new LightningStoreClient($this->host, $this->apiKey);
             $client->connectToLightningNode(
                 $this->cryptoCode,
                 $this->storeId,
@@ -51,7 +51,7 @@ class LightningStores
     public function getChannels()
     {
         try {
-            $client = new LightningStore($this->host, $this->apiKey);
+            $client = new LightningStoreClient($this->host, $this->apiKey);
             var_dump($client->getChannels(
                 $this->cryptoCode,
                 $this->storeId
@@ -68,7 +68,7 @@ class LightningStores
         $feeRate = '1';
 
         try {
-            $client = new LightningStore($this->host, $this->apiKey);
+            $client = new LightningStoreClient($this->host, $this->apiKey);
             $client->openChannel(
                 $this->cryptoCode,
                 $this->storeId,
@@ -84,7 +84,7 @@ class LightningStores
     public function getDepositAddress()
     {
         try {
-            $client = new LightningStore($this->host, $this->apiKey);
+            $client = new LightningStoreClient($this->host, $this->apiKey);
             var_dump($client->getDepositAddress(
                 $this->cryptoCode,
                 $this->storeId
@@ -99,7 +99,7 @@ class LightningStores
         $id = '';
 
         try {
-            $client = new LightningStore($this->host, $this->apiKey);
+            $client = new LightningStoreClient($this->host, $this->apiKey);
             var_dump($client->getLightningInvoice(
                 $this->cryptoCode,
                 $this->storeId,
@@ -115,7 +115,7 @@ class LightningStores
         $BOLT11 = '';
 
         try {
-            $client = new LightningStore($this->host, $this->apiKey);
+            $client = new LightningStoreClient($this->host, $this->apiKey);
             var_dump($client->payLightningInvoice(
                 $this->cryptoCode,
                 $this->storeId,
@@ -134,7 +134,7 @@ class LightningStores
         $privateRouteHints = false;
 
         try {
-            $client = new LightningStore($this->host, $this->apiKey);
+            $client = new LightningStoreClient($this->host, $this->apiKey);
             var_dump($client->createLightningInvoice(
                 $this->cryptoCode,
                 $this->storeId,

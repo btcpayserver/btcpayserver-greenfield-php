@@ -4,8 +4,8 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 // Import Invoice client class.
-use BTCPayServer\Client\Invoice;
 use BTCPayServer\Client\InvoiceCheckoutOptions;
+use BTCPayServer\Client\InvoiceClient;
 use BTCPayServer\Util\PreciseNumber;
 
 // Fill in with your BTCPay Server data.
@@ -19,7 +19,7 @@ $buyerEmail = 'john@example.com';
 
 // Create a basic invoice.
 try {
-    $client = new Invoice($host, $apiKey);
+    $client = new InvoiceClient($host, $apiKey);
     var_dump(
         $client->createInvoice(
             $storeId,
@@ -35,7 +35,7 @@ try {
 
 // Create a more complex invoice with redirect url and metadata.
 try {
-    $client = new Invoice($host, $apiKey);
+    $client = new InvoiceClient($host, $apiKey);
 
     // Setup custom metadata. This will be visible in the invoice and can include
     // arbitrary data. Example below will show up on the invoice details page on
@@ -80,7 +80,7 @@ try {
 
 // Create a top-up (0 initial amount) invoice.
 try {
-    $client = new Invoice($host, $apiKey);
+    $client = new InvoiceClient($host, $apiKey);
     var_dump(
         $client->createInvoice(
             $storeId,

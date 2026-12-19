@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class StoreOnChainWalletUTXOList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\StoreOnChainWalletUTXO[]
+     * @return \BTCPayServer\Result\StoreOnChainWalletUTXOResult[]
      */
     public function all(): array
     {
         $storeWalletUTXOs = [];
         foreach ($this->getData() as $storeWalletUTXO) {
-            $storeWalletUTXOs[] = new \BTCPayServer\Result\StoreOnChainWalletUTXO($storeWalletUTXO);
+            $storeWalletUTXOs[] = new \BTCPayServer\Result\StoreOnChainWalletUTXOResult($storeWalletUTXO);
         }
         return $storeWalletUTXOs;
     }

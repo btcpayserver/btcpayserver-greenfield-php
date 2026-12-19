@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class StoreUserList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\StoreUser[]
+     * @return \BTCPayServer\Result\StoreUserResult[]
      */
     public function all(): array
     {
         $storeUsers = [];
         foreach ($this->getData() as $userData) {
-            $storeUsers[] = new StoreUser($userData);
+            $storeUsers[] = new StoreUserResult($userData);
         }
         return $storeUsers;
     }

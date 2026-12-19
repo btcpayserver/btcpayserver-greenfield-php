@@ -2,9 +2,9 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\StorePaymentMethod;
-use BTCPayServer\Client\StorePaymentMethodLightningNetwork;
-use BTCPayServer\Client\StorePaymentMethodOnChain;
+use BTCPayServer\Client\StorePaymentMethodClient;
+use BTCPayServer\Client\StorePaymentMethodLightningNetworkClient;
+use BTCPayServer\Client\StorePaymentMethodOnChainClient;
 
 // Fill in with your BTCPay Server data.
 $apiKey = '';
@@ -21,17 +21,17 @@ $updatePayload = [
 // Payment methods examples.
 try {
     echo 'Fetch all OnChain + LightningNetwork payment methods:' . PHP_EOL;
-    $clientGlobal = new StorePaymentMethod($host, $apiKey);
+    $clientGlobal = new StorePaymentMethodClient($host, $apiKey);
     var_dump($clientGlobal->getPaymentMethods($storeId));
     echo PHP_EOL . 'Fetch all OnChain payment methods:' . PHP_EOL;
-    $clientOC = new StorePaymentMethodOnChain($host, $apiKey);
+    $clientOC = new StorePaymentMethodOnChainClient($host, $apiKey);
     var_dump($clientOC->getPaymentMethods($storeId));
     echo PHP_EOL. 'Preview OnChain addresses for cryptoCode:' . PHP_EOL;
     var_dump($clientOC->previewPaymentMethodAddresses($storeId, $cryptoCode));
     echo PHP_EOL. 'Fetch single OnChain payment method:' . PHP_EOL;
     var_dump($clientOC->getPaymentMethod($storeId, $cryptoCode));
     echo PHP_EOL . 'Fetch all LightningNetwork methods:' . PHP_EOL;
-    $clientLN = new StorePaymentMethodLightningNetwork($host, $apiKey);
+    $clientLN = new StorePaymentMethodLightningNetworkClient($host, $apiKey);
     var_dump($clientLN->getPaymentMethods($storeId));
     echo PHP_EOL . 'Fetch single LN payment method:' . PHP_EOL;
     var_dump($clientLN->getPaymentMethods($storeId, $cryptoCode));

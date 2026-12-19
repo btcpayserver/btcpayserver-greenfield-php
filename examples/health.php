@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\Health;
+use BTCPayServer\Client\HealthClient;
 
 class HealthClass
 {
@@ -18,7 +18,7 @@ class HealthClass
     public function getHealthStatus()
     {
         try {
-            $client = new Health($this->host, $this->apiKey);
+            $client = new HealthClient($this->host, $this->apiKey);
             var_dump($client->getHealthStatus());
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
