@@ -2,8 +2,8 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\Miscellaneous;
-use BTCPayServer\Client\StoreRate;
+use BTCPayServer\Client\MiscellaneousClient;
+use BTCPayServer\Client\StoreRateClient;
 use BTCPayServer\Util\PreciseNumber;
 
 // Fill in with your BTCPay Server data.
@@ -20,7 +20,7 @@ $currencyPairs = [
 // Get store rates.
 echo "\n List store rates \n";
 try {
-    $client = new StoreRate($host, $apiKey);
+    $client = new StoreRateClient($host, $apiKey);
     $rates = $client->getRates($storeId, $currencyPairs);
     var_dump($rates->all());
 
@@ -34,7 +34,7 @@ try {
 // Get store rates.
 echo "\n List all store rates \n";
 try {
-    $client = new StoreRate($host, $apiKey);
+    $client = new StoreRateClient($host, $apiKey);
     $rates = $client->getRates($storeId, []);
     var_dump($rates->all());
 
@@ -48,7 +48,7 @@ try {
 // Get store rate settings.
 echo "\n List all store rate settings \n";
 try {
-    $client = new StoreRate($host, $apiKey);
+    $client = new StoreRateClient($host, $apiKey);
     $settings = $client->getSettings($storeId);
     var_dump($settings);
 } catch (\Throwable $e) {
@@ -62,7 +62,7 @@ $isCustomScript = false;
 $effectiveScript = null;
 $preferredSource = "kraken";
 try {
-    $client = new StoreRate($host, $apiKey);
+    $client = new StoreRateClient($host, $apiKey);
     $updatedSettings = $client->updateSettings(
         $storeId,
         $spread,
@@ -78,7 +78,7 @@ try {
 // List all rate sources.
 echo "\n List all rate sources \n";
 try {
-    $client = new Miscellaneous($host, $apiKey);
+    $client = new MiscellaneousClient($host, $apiKey);
     $sources = $client->getRateSources();
     var_dump($sources->all());
 } catch (\Throwable $e) {
@@ -93,7 +93,7 @@ $testEffectiveScript = "X_X = kraken(X_X) * 1.05;"; // not useful, just an examp
 $testPreferredSource = null;
 $testCurrencyPairs = ['BTC_USD'];
 try {
-    $client = new StoreRate($host, $apiKey);
+    $client = new StoreRateClient($host, $apiKey);
     $preview = $client->previewRateRules(
         $storeId,
         $testCurrencyPairs,

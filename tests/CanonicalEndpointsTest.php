@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Tests;
 
-use BTCPayServer\Client\Invoice;
-use BTCPayServer\Client\PullPayment;
-use BTCPayServer\Client\StoreRate;
-use BTCPayServer\Client\Webhook;
+use BTCPayServer\Client\InvoiceClient;
+use BTCPayServer\Client\PullPaymentClient;
+use BTCPayServer\Client\StoreRateClient;
+use BTCPayServer\Client\WebhookClient;
 use BTCPayServer\Exception\RequestException;
 use BTCPayServer\Http\ClientInterface;
 use BTCPayServer\Http\Response;
@@ -64,7 +64,7 @@ final class CanonicalEndpointsTest extends TestCase
 
     public function testInvoiceEndpointsUseStoreLessRoutes(): void
     {
-        $client = new Invoice('https://example.com', 'api-key', $this->httpClient);
+        $client = new InvoiceClient('https://example.com', 'api-key', $this->httpClient);
 
         $client->updateInvoice('invoice-id', ['orderId' => 'order-1']);
         $client->getInvoice('invoice-id');
@@ -83,7 +83,7 @@ final class CanonicalEndpointsTest extends TestCase
 
     public function testPullPaymentAndPayoutEndpointsUseStoreLessRoutes(): void
     {
-        $client = new PullPayment('https://example.com', 'api-key', $this->httpClient);
+        $client = new PullPaymentClient('https://example.com', 'api-key', $this->httpClient);
 
         $client->archivePullPayment('pull-payment-id');
         $client->approvePayout('payout-id', 1, null);
@@ -100,7 +100,7 @@ final class CanonicalEndpointsTest extends TestCase
 
     public function testStoreRateConfigurationEndpointsUseRateSource(): void
     {
-        $client = new StoreRate('https://example.com', 'api-key', $this->httpClient);
+        $client = new StoreRateClient('https://example.com', 'api-key', $this->httpClient);
 
         $client->getSettings('store-id');
         $client->getSettings('store-id', 'fallback');
@@ -117,7 +117,7 @@ final class CanonicalEndpointsTest extends TestCase
 
     public function testWebhookEndpointsUseCanonicalRoutes(): void
     {
-        $client = new Webhook('https://example.com', 'api-key', $this->httpClient);
+        $client = new WebhookClient('https://example.com', 'api-key', $this->httpClient);
 
         $client->getStoreWebhooks('store-id');
         $client->createWebhook('store-id', 'https://merchant.example/webhook', null, null);
@@ -145,7 +145,7 @@ final class CanonicalEndpointsTest extends TestCase
 
     public function testGetDeliveryRequestReturnsOriginalPayload(): void
     {
-        $client = new Webhook('https://example.com', 'api-key', $this->httpClient);
+        $client = new WebhookClient('https://example.com', 'api-key', $this->httpClient);
 
         $payload = '{"type":"InvoiceSettled","invoiceId":"invoice-id"}';
         $this->httpClient->body = $payload;
@@ -158,7 +158,7 @@ final class CanonicalEndpointsTest extends TestCase
      */
     public function testGetDeliveryRequestThrowsOnErrorStatus(int $status): void
     {
-        $client = new Webhook('https://example.com', 'api-key', $this->httpClient);
+        $client = new WebhookClient('https://example.com', 'api-key', $this->httpClient);
         $this->httpClient->status = $status;
         $this->httpClient->body = '{"error":"delivery not available"}';
 

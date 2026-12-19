@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Tests;
 
-use BTCPayServer\Client\Webhook;
+use BTCPayServer\Client\WebhookClient;
 use BTCPayServer\Http\ClientInterface;
 use BTCPayServer\Http\Response;
 use PHPUnit\Framework\TestCase;
@@ -30,7 +30,7 @@ final class WebhookTest extends TestCase
             }),
             $this->anything()
         )->willReturn(new Response(200, '[]', []));
-        $webhookClient = new Webhook('https://example.com', 'api-key', $httpClient);
+        $webhookClient = new WebhookClient('https://example.com', 'api-key', $httpClient);
 
         $this->assertSame([], $webhookClient->getLatestDeliveries('webhook-id', $count)->all());
     }
@@ -48,7 +48,7 @@ final class WebhookTest extends TestCase
     {
         $httpClient = $this->createMock(ClientInterface::class);
         $httpClient->expects($this->never())->method('request');
-        $webhookClient = new Webhook('https://example.com', 'api-key', $httpClient);
+        $webhookClient = new WebhookClient('https://example.com', 'api-key', $httpClient);
 
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument $secret');
@@ -71,7 +71,7 @@ final class WebhookTest extends TestCase
                 return array_key_exists('secret', $data) && $data['secret'] === $secret;
             })
         )->willReturn(new Response(200, '{"id":"webhook-id"}', []));
-        $webhookClient = new Webhook('https://example.com', 'api-key', $httpClient);
+        $webhookClient = new WebhookClient('https://example.com', 'api-key', $httpClient);
 
         $result = $webhookClient->updateWebhook('https://merchant.example/webhook', 'webhook-id', null, true, true, $secret);
 
@@ -92,7 +92,7 @@ final class WebhookTest extends TestCase
         $requestBody = '{"type":"InvoiceSettled"}';
         $btcpaySigHeader = 'sha256=' . hash_hmac('sha256', $requestBody, '');
 
-        $this->assertFalse(Webhook::isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, ''));
+        $this->assertFalse(WebhookClient::isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, ''));
     }
 
     public function testAcceptsNonEmptyZeroSecret(): void
@@ -101,7 +101,7 @@ final class WebhookTest extends TestCase
         $secret = '0';
         $btcpaySigHeader = 'sha256=' . hash_hmac('sha256', $requestBody, $secret);
 
-        $this->assertTrue(Webhook::isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, $secret));
+        $this->assertTrue(WebhookClient::isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, $secret));
     }
 
     public function testRejectsEmptyBodyOrHeader(): void
@@ -109,8 +109,8 @@ final class WebhookTest extends TestCase
         $secret = 'abc';
         $btcpaySigHeader = 'sha256=' . hash_hmac('sha256', '', $secret);
 
-        $this->assertFalse(Webhook::isIncomingWebhookRequestValid('', $btcpaySigHeader, $secret));
-        $this->assertFalse(Webhook::isIncomingWebhookRequestValid('{"type":"InvoiceSettled"}', '', $secret));
+        $this->assertFalse(WebhookClient::isIncomingWebhookRequestValid('', $btcpaySigHeader, $secret));
+        $this->assertFalse(WebhookClient::isIncomingWebhookRequestValid('{"type":"InvoiceSettled"}', '', $secret));
     }
 
     public function testRejectsIncorrectSecretOrTamperedBody(): void
@@ -119,12 +119,12 @@ final class WebhookTest extends TestCase
         $secret = 'abc';
         $btcpaySigHeader = 'sha256=' . hash_hmac('sha256', $requestBody, $secret);
 
-        $this->assertFalse(Webhook::isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, 'wrong-secret'));
-        $this->assertFalse(Webhook::isIncomingWebhookRequestValid('{"type":"InvoiceProcessing"}', $btcpaySigHeader, $secret));
+        $this->assertFalse(WebhookClient::isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, 'wrong-secret'));
+        $this->assertFalse(WebhookClient::isIncomingWebhookRequestValid('{"type":"InvoiceProcessing"}', $btcpaySigHeader, $secret));
     }
 
     /**
-     * In version 1.3, we made the method Webhook::isIncomingWebhookRequestValid() static.
+     * In version 1.3, we made the method WebhookClient::isIncomingWebhookRequestValid() static.
      * This test proves that making this method static is not a breaking change.
      * If your legacy code calls the method as a class method, you still get the same result even though it has been made static now.
      */
@@ -137,20 +137,20 @@ final class WebhookTest extends TestCase
         $baseUrl = 'https://www.btcpayserver.org';
         $apiKey = 'XXX';
 
-        $webhookClient = new Webhook($baseUrl, $apiKey);
+        $webhookClient = new WebhookClient($baseUrl, $apiKey);
 
         try {
             $a = $webhookClient->isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, $secret);
         } catch (\Throwable $t) {
             $a = 'ERROR: ' . $t->getMessage();
         }
-        $this->assertTrue($a, 'When "\BTCPayServer\Client\Webhook::isIncomingWebhookRequestValid()" is called as a class member method it should return true.');
+        $this->assertTrue($a, 'When "\BTCPayServer\Client\WebhookClient::isIncomingWebhookRequestValid()" is called as a class member method it should return true.');
 
         try {
-            $b = Webhook::isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, $secret);
+            $b = WebhookClient::isIncomingWebhookRequestValid($requestBody, $btcpaySigHeader, $secret);
         } catch (\Throwable $t) {
             $b = 'ERROR: ' . $t->getMessage();
         }
-        $this->assertTrue($b, 'When "\BTCPayServer\Client\Webhook::isIncomingWebhookRequestValid()" is called statically it should return true.');
+        $this->assertTrue($b, 'When "\BTCPayServer\Client\WebhookClient::isIncomingWebhookRequestValid()" is called statically it should return true.');
     }
 }

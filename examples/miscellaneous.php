@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\Miscellaneous;
+use BTCPayServer\Client\MiscellaneousClient;
 
 class Misc
 {
@@ -18,7 +18,7 @@ class Misc
     public function getPermissionMetadata()
     {
         try {
-            $client = new Miscellaneous($this->host, $this->apiKey);
+            $client = new MiscellaneousClient($this->host, $this->apiKey);
             var_dump($client->getPermissionMetadata());
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -28,7 +28,7 @@ class Misc
     public function getLanguageCodes()
     {
         try {
-            $client = new Miscellaneous($this->host, $this->apiKey);
+            $client = new MiscellaneousClient($this->host, $this->apiKey);
             var_dump($client->getLanguageCodes());
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -41,7 +41,7 @@ class Misc
         $lang = 'en';
 
         try {
-            $client = new Miscellaneous($this->host, $this->apiKey);
+            $client = new MiscellaneousClient($this->host, $this->apiKey);
             var_dump($client->getInvoiceCheckout($invoiceId, $lang));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();

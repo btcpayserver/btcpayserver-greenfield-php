@@ -6,8 +6,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 // Import Invoice client class.
-use BTCPayServer\Client\Invoice;
-use BTCPayServer\Client\Webhook;
+use BTCPayServer\Client\InvoiceClient;
+use BTCPayServer\Client\WebhookClient;
 
 class WebhookExample
 {
@@ -64,7 +64,7 @@ class WebhookExample
             }
         }
 
-        $webhookClient = new Webhook($this->host, $this->apiKey);
+        $webhookClient = new WebhookClient($this->host, $this->apiKey);
 
         if (!$webhookClient->isIncomingWebhookRequestValid($raw_post_data, $sig, $this->secret)) {
             fwrite(
@@ -96,7 +96,7 @@ class WebhookExample
         // Most of the time this is not needed as you can listen to specific webhook events
         // See: https://docs.btcpayserver.org/API/Greenfield/v1/#tag/Webhooks/paths/InvoiceCreated/post
         try {
-            $client = new Invoice($this->host, $this->apiKey);
+            $client = new InvoiceClient($this->host, $this->apiKey);
             $invoice = $client->getInvoice($payload->invoiceId);
         } catch (\Throwable $e) {
             fwrite($myfile, "Error: " . $e->getMessage());
@@ -134,7 +134,7 @@ class WebhookExample
         ];
 
         try {
-            $client = new \BTCPayServer\Client\Webhook($this->host, $this->apiKey);
+            $client = new \BTCPayServer\Client\WebhookClient($this->host, $this->apiKey);
             var_dump($client->createWebhook($this->storeId, $url, $specificEvents, null));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -154,7 +154,7 @@ class WebhookExample
         ];
 
         try {
-            $client = new \BTCPayServer\Client\Webhook($this->host, $this->apiKey);
+            $client = new \BTCPayServer\Client\WebhookClient($this->host, $this->apiKey);
             var_dump($client->updateWebhook($url, $this->webhookId, $specificEvents));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -164,7 +164,7 @@ class WebhookExample
     public function getWebhook()
     {
         try {
-            $client = new \BTCPayServer\Client\Webhook($this->host, $this->apiKey);
+            $client = new \BTCPayServer\Client\WebhookClient($this->host, $this->apiKey);
             var_dump($client->getWebhook($this->webhookId));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();

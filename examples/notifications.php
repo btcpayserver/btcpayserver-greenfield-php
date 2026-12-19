@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\Notification;
+use BTCPayServer\Client\NotificationClient;
 
 class Notifications
 {
@@ -22,7 +22,7 @@ class Notifications
         $take = 5;
 
         try {
-            $client = new Notification($this->host, $this->apiKey);
+            $client = new NotificationClient($this->host, $this->apiKey);
             var_dump($client->getNotifications($seen, $skip, $take));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -33,7 +33,7 @@ class Notifications
     {
         $id = 'alsjkdflkajsdf';
         try {
-            $client = new Notification($this->host, $this->apiKey);
+            $client = new NotificationClient($this->host, $this->apiKey);
             var_dump($client->getNotification($id));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -46,7 +46,7 @@ class Notifications
         $seen = 'true';
 
         try {
-            $client = new Notification($this->host, $this->apiKey);
+            $client = new NotificationClient($this->host, $this->apiKey);
             var_dump($client->updateNotification($id, $seen));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();
@@ -58,7 +58,7 @@ class Notifications
         $id = 'alsjkdflkajsdf';
 
         try {
-            $client = new Notification($this->host, $this->apiKey);
+            $client = new NotificationClient($this->host, $this->apiKey);
             var_dump($client->removeNotification($id));
         } catch (\Throwable $e) {
             echo "Error: " . $e->getMessage();

@@ -14,7 +14,7 @@ final class LightningInternalNodeTest extends BaseTest
     /** @group createLightningInvoice */
     public function testItCanCreateALightningInvoiceAndReturnsLightningInvoiceObject(): void
     {
-        $lightningClient = new \BTCPayServer\Client\LightningInternalNode($this->host, $this->apiKey);
+        $lightningClient = new \BTCPayServer\Client\LightningInternalNodeClient($this->host, $this->apiKey);
         $lightningInvoice = $lightningClient->createLightningInvoice(
             'BTC',
             '100000', // milisats
@@ -22,7 +22,7 @@ final class LightningInternalNodeTest extends BaseTest
             'Test invoice description',
         );
 
-        $this->assertInstanceOf(\BTCPayServer\Result\LightningInvoice::class, $lightningInvoice);
+        $this->assertInstanceOf(\BTCPayServer\Result\LightningInvoiceResult::class, $lightningInvoice);
 
         $this->lightningInvoice = $lightningInvoice;
 
@@ -48,7 +48,7 @@ final class LightningInternalNodeTest extends BaseTest
     public function testItReceivesLightningPaymentObjectAfterPayingLightningInvoiceWithAllGetters(): void
     {
         $this->markTestSkipped('Requires a new invoice on each test run');
-        $lightningClient = new \BTCPayServer\Client\LightningInternalNode($this->host, $this->apiKey);
+        $lightningClient = new \BTCPayServer\Client\LightningInternalNodeClient($this->host, $this->apiKey);
         $bolt11 = '';
 
         $lightningPayment = $lightningClient->payLightningInvoice(
@@ -58,7 +58,7 @@ final class LightningInternalNodeTest extends BaseTest
             maxFeeFlat: '10',
         );
 
-        $this->assertInstanceOf(\BTCPayServer\Result\LightningPayment::class, $lightningPayment);
+        $this->assertInstanceOf(\BTCPayServer\Result\LightningPaymentResult::class, $lightningPayment);
 
         // There is a bug in Greenfield API that is returning null values on everything except total and fee amounts.
         // Uncomment these lines when the bug is fixed.
@@ -79,7 +79,7 @@ final class LightningInternalNodeTest extends BaseTest
     public function testItCanConnectToALightningNodeAndReturnsLightningNodeConnectionObject(): void
     {
         $this->markTestSkipped('This test is skipped because I always get 503.');
-        $lightningClient = new \BTCPayServer\Client\LightningInternalNode($this->host, $this->apiKey);
+        $lightningClient = new \BTCPayServer\Client\LightningInternalNodeClient($this->host, $this->apiKey);
 
         try {
             $lightningNodeConnection = $lightningClient->connectToLightningNode(
@@ -96,12 +96,12 @@ final class LightningInternalNodeTest extends BaseTest
     /** @group getNodeInformation */
     public function testItCanGetNodeInformationAndReturnsLightningNodeInformationObject(): void
     {
-        $lightningClient = new \BTCPayServer\Client\LightningInternalNode($this->host, $this->apiKey);
+        $lightningClient = new \BTCPayServer\Client\LightningInternalNodeClient($this->host, $this->apiKey);
         $lightningNodeInformation = $lightningClient->getNodeInformation(
             'BTC',
         );
 
-        $this->assertInstanceOf(\BTCPayServer\Result\LightningNode::class, $lightningNodeInformation);
+        $this->assertInstanceOf(\BTCPayServer\Result\LightningNodeResult::class, $lightningNodeInformation);
 
         $this->assertIsArray($lightningNodeInformation->getNodeURIs());
         $this->assertIsInt($lightningNodeInformation->getBlockHeight());
@@ -117,17 +117,17 @@ final class LightningInternalNodeTest extends BaseTest
     /** @group getChannels */
     public function testItCanGetChannelsAndReturnsLightningChannelListObject(): void
     {
-        $lightningClient = new \BTCPayServer\Client\LightningInternalNode($this->host, $this->apiKey);
+        $lightningClient = new \BTCPayServer\Client\LightningInternalNodeClient($this->host, $this->apiKey);
         $lightningChannels = $lightningClient->getChannels(
             'BTC',
         );
 
-        $this->assertInstanceOf(\BTCPayServer\Result\LightningChannelList::class, $lightningChannels);
+        $this->assertInstanceOf(\BTCPayServer\Result\LightningChannelListResult::class, $lightningChannels);
 
         $this->assertIsArray($lightningChannels->all());
 
         foreach ($lightningChannels->all() as $channel) {
-            $this->assertInstanceOf(\BTCPayServer\Result\LightningChannel::class, $channel);
+            $this->assertInstanceOf(\BTCPayServer\Result\LightningChannelResult::class, $channel);
             $this->assertIsString($channel->getRemoteNode());
             $this->assertIsString($channel->getChannelPoint());
             $this->assertIsString($channel->getCapacity());
@@ -140,7 +140,7 @@ final class LightningInternalNodeTest extends BaseTest
     /** @group getDepositAddress */
     public function testItCanGetANewDepositAddress(): void
     {
-        $lightningClient = new \BTCPayServer\Client\LightningInternalNode($this->host, $this->apiKey);
+        $lightningClient = new \BTCPayServer\Client\LightningInternalNodeClient($this->host, $this->apiKey);
         $depositAddress = $lightningClient->getDepositAddress(
             'BTC',
         );
@@ -151,7 +151,7 @@ final class LightningInternalNodeTest extends BaseTest
     /** @group getLightningInvoice */
     public function testItCanGetAnInvoiceAndReturnsLightningInvoiceObject(): void
     {
-        $lightningClient = new \BTCPayServer\Client\LightningInternalNode($this->host, $this->apiKey);
+        $lightningClient = new \BTCPayServer\Client\LightningInternalNodeClient($this->host, $this->apiKey);
 
         $getLightningInvoice = $lightningClient->createLightningInvoice(
             'BTC',
@@ -165,7 +165,7 @@ final class LightningInternalNodeTest extends BaseTest
             $getLightningInvoice->getId(),
         );
 
-        $this->assertInstanceOf(\BTCPayServer\Result\LightningInvoice::class, $lightningInvoice);
+        $this->assertInstanceOf(\BTCPayServer\Result\LightningInvoiceResult::class, $lightningInvoice);
 
         $this->assertIsString($lightningInvoice->getId());
         $this->assertIsString($lightningInvoice->getStatus());

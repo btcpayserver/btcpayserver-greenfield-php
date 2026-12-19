@@ -4,7 +4,7 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 // Import Subscriptions client class.
-use BTCPayServer\Client\Subscriptions;
+use BTCPayServer\Client\SubscriptionsClient;
 
 // Fill in with your BTCPay Server data.
 $apiKey = '';
@@ -13,7 +13,7 @@ $storeId = '';
 
 // Create the subscriptions client.
 try {
-    $client = new Subscriptions($host, $apiKey);
+    $client = new SubscriptionsClient($host, $apiKey);
 
     echo "=== BTCPay Server Subscriptions API Examples ===\n\n";
 
