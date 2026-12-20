@@ -238,9 +238,14 @@ Real boolean helpers are unchanged, e.g.
   invoice is settled/processing **and** `paidAmount` covers `amount` (compared
   with dynamic decimal precision) — a manually marked invoice that is actually
   underpaid returns false.
+- New `AppsClient` covers the Point of Sale and Crowdfund app endpoints
+  (`getApps`, `getStoreApps`, `getApp`, `createPosApp`, `getPosApp`,
+  `updatePosApp`, `createCrowdfundApp`, `getCrowdfundApp`,
+  `updateCrowdfundApp`, `deleteApp`, `getAppSales`, `getAppTopItems`,
+  `uploadAppImage`, `deleteAppItemImage`) with `PosAppRequest`,
+  `CrowdfundAppRequest` request objects and matching `*Result` / `*List` classes (#104).
 - `StoreRateClient::getSettings(string $storeId, string $rateSource = 'primary')` and
-  `StoreRateClient::updateSettings(..., string $rateSource = 'primary')` accept an
-  optional `$rateSource` (`primary` or `fallback`) to read/update fallback rate
+  `StoreRateClient::updateSettings(..., string $rateSource = 'primary')` accept an  optional `$rateSource` (`primary` or `fallback`) to read/update fallback rate
   configuration. Reading or updating `fallback` returns an error from the
   server while fallback rates are disabled.
 - `WebhookClient::getDeliveryRequest()` now returns the raw webhook request body.
