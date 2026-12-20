@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class RateSourceList extends AbstractListResult
 {
     /**
-     * @return RateSource[]
+     * @return RateSourceResult[]
      */
     public function all(): array
     {
         $rateSources = [];
         foreach ($this->getData() as $source) {
-            $rateSources[] = new RateSource($source);
+            $rateSources[] = new RateSourceResult($source);
         }
         return $rateSources;
     }

@@ -49,7 +49,7 @@ $apiKey = '';
 $host = ''; // e.g. https://your.btcpay-server.tld
 
 try {
-    $client = new \BTCPayServer\Client\Store($host, $apiKey);
+    $client = new \BTCPayServer\Client\StoreClient($host, $apiKey);
     var_dump($client->getStores());
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();

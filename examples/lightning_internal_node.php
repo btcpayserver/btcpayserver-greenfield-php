@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\LightningInternalNode;
+use BTCPayServer\Client\LightningInternalNodeClient;
 
 class LightningInternalNodes
 {
@@ -20,7 +20,7 @@ class LightningInternalNodes
     public function getNodeInformation()
     {
         try {
-            $client = new LightningInternalNode($this->host, $this->apiKey);
+            $client = new LightningInternalNodeClient($this->host, $this->apiKey);
             var_dump($client->getNodeInformation(
                 $this->cryptoCode
             ));
@@ -34,7 +34,7 @@ class LightningInternalNodes
         $nodeURI = null;
 
         try {
-            $client = new LightningInternalNode($this->host, $this->apiKey);
+            $client = new LightningInternalNodeClient($this->host, $this->apiKey);
             $client->connectToLightningNode(
                 $this->cryptoCode,
                 $nodeURI
@@ -47,7 +47,7 @@ class LightningInternalNodes
     public function getChannels()
     {
         try {
-            $client = new LightningInternalNode($this->host, $this->apiKey);
+            $client = new LightningInternalNodeClient($this->host, $this->apiKey);
             var_dump($client->getChannels(
                 $this->cryptoCode
             ));
@@ -63,7 +63,7 @@ class LightningInternalNodes
         $feeRate = '1';
 
         try {
-            $client = new LightningInternalNode($this->host, $this->apiKey);
+            $client = new LightningInternalNodeClient($this->host, $this->apiKey);
             $client->openChannel(
                 $this->cryptoCode,
                 $nodeURI,
@@ -78,7 +78,7 @@ class LightningInternalNodes
     public function getDepositAddress()
     {
         try {
-            $client = new LightningInternalNode($this->host, $this->apiKey);
+            $client = new LightningInternalNodeClient($this->host, $this->apiKey);
             var_dump($client->getDepositAddress(
                 $this->cryptoCode
             ));
@@ -92,7 +92,7 @@ class LightningInternalNodes
         $id = '';
 
         try {
-            $client = new LightningInternalNode($this->host, $this->apiKey);
+            $client = new LightningInternalNodeClient($this->host, $this->apiKey);
             var_dump($client->getLightningInvoice(
                 $this->cryptoCode,
                 $id
@@ -107,7 +107,7 @@ class LightningInternalNodes
         $BOLT11 = '';
 
         try {
-            $client = new LightningInternalNode($this->host, $this->apiKey);
+            $client = new LightningInternalNodeClient($this->host, $this->apiKey);
             var_dump($client->payLightningInvoice(
                 $this->cryptoCode,
                 $BOLT11
@@ -125,7 +125,7 @@ class LightningInternalNodes
         $privateRouteHints = false;
 
         try {
-            $client = new LightningInternalNode($this->host, $this->apiKey);
+            $client = new LightningInternalNodeClient($this->host, $this->apiKey);
             var_dump($client->createLightningInvoice(
                 $this->cryptoCode,
                 $amount,

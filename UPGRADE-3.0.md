@@ -1,5 +1,45 @@
 # Upgrading from 2.x to 3.0
 
+## Class names: `*Client` and `*Result` suffixes
+
+Client classes now end with `Client` and result classes with `Result` so
+`BTCPayServer\Client\User` and `BTCPayServer\Result\User` no longer clash:
+
+| 2.x | 3.0 |
+|---|---|
+| `BTCPayServer\Client\ApiKey` | `BTCPayServer\Client\ApiKeyClient` |
+| `BTCPayServer\Client\Health` | `BTCPayServer\Client\HealthClient` |
+| `BTCPayServer\Client\Invoice` | `BTCPayServer\Client\InvoiceClient` |
+| `BTCPayServer\Client\LightningInternalNode` | `BTCPayServer\Client\LightningInternalNodeClient` |
+| `BTCPayServer\Client\LightningStore` | `BTCPayServer\Client\LightningStoreClient` |
+| `BTCPayServer\Client\Miscellaneous` | `BTCPayServer\Client\MiscellaneousClient` |
+| `BTCPayServer\Client\Notification` | `BTCPayServer\Client\NotificationClient` |
+| `BTCPayServer\Client\PullPayment` | `BTCPayServer\Client\PullPaymentClient` |
+| `BTCPayServer\Client\Server` | `BTCPayServer\Client\ServerClient` |
+| `BTCPayServer\Client\Store` | `BTCPayServer\Client\StoreClient` |
+| `BTCPayServer\Client\StoreEmail` | `BTCPayServer\Client\StoreEmailClient` |
+| `BTCPayServer\Client\StoreOnChainWallet` | `BTCPayServer\Client\StoreOnChainWalletClient` |
+| `BTCPayServer\Client\StorePaymentMethod` | `BTCPayServer\Client\StorePaymentMethodClient` |
+| `BTCPayServer\Client\StorePaymentMethodLightningNetwork` | `BTCPayServer\Client\StorePaymentMethodLightningNetworkClient` |
+| `BTCPayServer\Client\StorePaymentMethodOnChain` | `BTCPayServer\Client\StorePaymentMethodOnChainClient` |
+| `BTCPayServer\Client\StoreRate` | `BTCPayServer\Client\StoreRateClient` |
+| `BTCPayServer\Client\StoreUser` | `BTCPayServer\Client\StoreUserClient` |
+| `BTCPayServer\Client\Subscriptions` | `BTCPayServer\Client\SubscriptionsClient` |
+| `BTCPayServer\Client\User` | `BTCPayServer\Client\UserClient` |
+| `BTCPayServer\Client\Webhook` | `BTCPayServer\Client\WebhookClient` |
+
+Every concrete class in `BTCPayServer\Result` gets the `Result` suffix except
+the list classes, which keep their `*List` names: e.g. `Result\Invoice` →
+`Result\InvoiceResult`, `Result\Health` → `Result\HealthResult`, while
+`Result\InvoiceList` and `Result\WebhookList` keep their original names.
+`Result\StorePaymentMethodCollection` is renamed to
+`Result\StorePaymentMethodList` so all list results end in `List`.
+
+Unchanged: abstract base classes (`AbstractClient`,
+`AbstractStorePaymentMethodClient`, `AbstractResult`, `AbstractListResult`,
+`AbstractStorePaymentMethodResult`) and the option classes
+`InvoiceCheckoutOptions` / `InvoiceReceiptOptions`.
+
 ## Minimum BTCPay Server version
 
 All API routes changed in 3.0 are available since BTCPay Server **2.4.1**
@@ -15,22 +55,22 @@ resolves the store from the invoice / pull payment / payout / webhook id. The
 
 | Class | 2.x signature | 3.0 signature |
 |---|---|---|
-| `Invoice` | `updateInvoice(string $storeId, string $invoiceId, ?array $metaData = null)` | `updateInvoice(string $invoiceId, ?array $metaData = null)` |
-| `Invoice` | `getInvoice(string $storeId, string $invoiceId)` | `getInvoice(string $invoiceId)` |
-| `Invoice` | `getPaymentMethods(string $storeId, string $invoiceId)` | `getPaymentMethods(string $invoiceId)` |
-| `Invoice` | `markInvoiceStatus(string $storeId, string $invoiceId, string $markAs)` | `markInvoiceStatus(string $invoiceId, string $markAs)` |
-| `Invoice` | `refundInvoice(string $storeId, string $invoiceId, ...)` | `refundInvoice(string $invoiceId, ...)` |
-| `PullPayment` | `archivePullPayment(string $storeId, string $pullPaymentId)` | `archivePullPayment(string $pullPaymentId)` |
-| `PullPayment` | `approvePayout(string $storeId, string $payoutId, int $revision, ?string $rateRule)` | `approvePayout(string $payoutId, int $revision, ?string $rateRule = null)` |
-| `PullPayment` | `cancelPayout(string $storeId, string $payoutId)` | `cancelPayout(string $payoutId)` |
-| `PullPayment` | `markPayoutAsPaid(string $storeId, string $payoutId)` | `markPayoutAsPaid(string $payoutId)` |
-| `Webhook` | `getWebhook(string $storeId, string $webhookId)` | `getWebhook(string $webhookId)` |
-| `Webhook` | `getLatestDeliveries(string $storeId, string $webhookId, string $count)` | `getLatestDeliveries(string $webhookId, int $count = 100)` |
-| `Webhook` | `getDelivery(string $storeId, string $webhookId, string $deliveryId)` | `getDelivery(string $webhookId, string $deliveryId)` |
-| `Webhook` | `getDeliveryRequest(string $storeId, string $webhookId, string $deliveryId)` | `getDeliveryRequest(string $webhookId, string $deliveryId)` |
-| `Webhook` | `redeliverDelivery(string $storeId, string $webhookId, string $deliveryId)` | `redeliverDelivery(string $webhookId, string $deliveryId)` |
-| `Webhook` | `updateWebhook(string $storeId, string $url, string $webhookId, ?array $specificEvents, bool $enabled = true, bool $automaticRedelivery = true, ?string $secret = null)` | `updateWebhook(string $webhookId, string $url, ?array $specificEvents, bool $enabled = true, bool $automaticRedelivery = true, ?string $secret = null)` |
-| `Webhook` | `deleteWebhook(string $storeId, string $webhookId)` | `deleteWebhook(string $webhookId)` |
+| `InvoiceClient` | `updateInvoice(string $storeId, string $invoiceId, ?array $metaData = null)` | `updateInvoice(string $invoiceId, ?array $metaData = null)` |
+| `InvoiceClient` | `getInvoice(string $storeId, string $invoiceId)` | `getInvoice(string $invoiceId)` |
+| `InvoiceClient` | `getPaymentMethods(string $storeId, string $invoiceId)` | `getPaymentMethods(string $invoiceId)` |
+| `InvoiceClient` | `markInvoiceStatus(string $storeId, string $invoiceId, string $markAs)` | `markInvoiceStatus(string $invoiceId, string $markAs)` |
+| `InvoiceClient` | `refundInvoice(string $storeId, string $invoiceId, ...)` | `refundInvoice(string $invoiceId, ...)` |
+| `PullPaymentClient` | `archivePullPayment(string $storeId, string $pullPaymentId)` | `archivePullPayment(string $pullPaymentId)` |
+| `PullPaymentClient` | `approvePayout(string $storeId, string $payoutId, int $revision, ?string $rateRule)` | `approvePayout(string $payoutId, int $revision, ?string $rateRule = null)` |
+| `PullPaymentClient` | `cancelPayout(string $storeId, string $payoutId)` | `cancelPayout(string $payoutId)` |
+| `PullPaymentClient` | `markPayoutAsPaid(string $storeId, string $payoutId)` | `markPayoutAsPaid(string $payoutId)` |
+| `WebhookClient` | `getWebhook(string $storeId, string $webhookId)` | `getWebhook(string $webhookId)` |
+| `WebhookClient` | `getLatestDeliveries(string $storeId, string $webhookId, string $count)` | `getLatestDeliveries(string $webhookId, int $count = 100)` |
+| `WebhookClient` | `getDelivery(string $storeId, string $webhookId, string $deliveryId)` | `getDelivery(string $webhookId, string $deliveryId)` |
+| `WebhookClient` | `getDeliveryRequest(string $storeId, string $webhookId, string $deliveryId)` | `getDeliveryRequest(string $webhookId, string $deliveryId)` |
+| `WebhookClient` | `redeliverDelivery(string $storeId, string $webhookId, string $deliveryId)` | `redeliverDelivery(string $webhookId, string $deliveryId)` |
+| `WebhookClient` | `updateWebhook(string $storeId, string $url, string $webhookId, ?array $specificEvents, bool $enabled = true, bool $automaticRedelivery = true, ?string $secret = null)` | `updateWebhook(string $webhookId, string $url, ?array $specificEvents, bool $enabled = true, bool $automaticRedelivery = true, ?string $secret = null)` |
+| `WebhookClient` | `deleteWebhook(string $storeId, string $webhookId)` | `deleteWebhook(string $webhookId)` |
 
 Example:
 
@@ -44,7 +84,7 @@ $invoice = $invoiceClient->getInvoice($invoiceId);
 $invoiceClient->refundInvoice($invoiceId);
 ```
 
-`Webhook::updateWebhook()` also changed its parameter order — `$webhookId`
+`WebhookClient::updateWebhook()` also changed its parameter order — `$webhookId`
 is now the first argument and `$url` the second:
 
 ```php
@@ -75,19 +115,19 @@ Review **all** call sites of the methods in the table above before deploying
 grep -rnE -- "->(updateInvoice|getInvoice|getPaymentMethods|markInvoiceStatus|refundInvoice|createPullPayment|archivePullPayment|approvePayout|cancelPayout|markPayoutAsPaid|getWebhook|getLatestDeliveries|getDelivery|getDeliveryRequest|redeliverDelivery|updateWebhook|deleteWebhook)\(" .
 ```
 
-Methods that still require `$storeId` (unchanged in 3.0): `Webhook::getStoreWebhooks()`,
-`Webhook::createWebhook()`, `StoreRate::getSettings()`, `StoreRate::updateSettings()`,
-and all list/create endpoints such as `Invoice::getAllInvoices()` /
-`Invoice::createInvoice()`.
+Methods that still require `$storeId` (unchanged in 3.0): `WebhookClient::getStoreWebhooks()`,
+`WebhookClient::createWebhook()`, `StoreRateClient::getSettings()`, `StoreRateClient::updateSettings()`,
+and all list/create endpoints such as `InvoiceClient::getAllInvoices()` /
+`InvoiceClient::createInvoice()`.
 
 ## Signature cleanups in 3.0
 
-- `Webhook::updateWebhook()`: `$webhookId` is now the first argument, `$url`
+- `WebhookClient::updateWebhook()`: `$webhookId` is now the first argument, `$url`
   the second (see above).
-- `Webhook::getLatestDeliveries()`: `$count` is now `int` and defaults to `100`
+- `WebhookClient::getLatestDeliveries()`: `$count` is now `int` and defaults to `100`
   (the BTCPay Server default and maximum).
-- `PullPayment::approvePayout()`: `$rateRule` now defaults to `null`.
-- `PullPayment::createPullPayment()`: parameters reordered so required
+- `PullPaymentClient::approvePayout()`: `$rateRule` now defaults to `null`.
+- `PullPaymentClient::createPullPayment()`: parameters reordered so required
   arguments come first and optional ones last (fixes the PHP 8.4
   "optional parameter declared before required parameter" deprecations):
 
@@ -125,7 +165,7 @@ and all list/create endpoints such as `Invoice::getAllInvoices()` /
 
 ## Other breaking changes in 3.0
 
-- `Health::getHealthStatus()` now returns `Result\Health` instead of a boolean —
+- `HealthClient::getHealthStatus()` now returns `Result\HealthResult` instead of a boolean —
   use `isSynchronized()`:
 
   ```php
@@ -139,10 +179,10 @@ and all list/create endpoints such as `Invoice::getAllInvoices()` /
 - `InvoiceCheckoutOptions::getPaymentTolerance()` / `setPaymentTolerance()` and
   the `create()` argument now use `float` instead of `int` (the API accepts a
   percentage with decimals).
-- `Result\Invoice::getMonitoringTime()` was renamed to
+- `Result\InvoiceResult::getMonitoringTime()` was renamed to
   `getMonitoringExpiration()` and now reads the `monitoringExpiration` field.
-- `LightningStore::getInvoice()` was renamed to `getLightningInvoice()`.
-- `Result\StoreOnChainWalletTransaction` getters now match the API response:
+- `LightningStoreClient::getInvoice()` was renamed to `getLightningInvoice()`.
+- `Result\StoreOnChainWalletTransactionResult` getters now match the API response:
   new `getTransactionHash()`, `getComment()`, `getLabels()`, `getAmount()`,
   `getBlockHash()`, `getBlockHeight()`, `getConfirmations()`, `getTimestamp()`,
   `getStatus()`; removed `getDestinations()`, `getFeeRate()`,
@@ -170,41 +210,42 @@ try {
 
 Affected methods:
 
-- `ApiKey::revokeCurrentApiKey()`, `revokeApiKey()`, `revokeApiKeyForUser()`
-- `LightningInternalNode::connectToLightningNode()`, `openChannel()`
-- `LightningStore::connectToLightningNode()`, `openChannel()`
-- `Notification::removeNotification()`
-- `PullPayment::archivePullPayment()`, `cancelPayout()`, `markPayoutAsPaid()`
-- `Store::deleteStore()`
-- `StoreEmail::sendMail()`
-- `StoreOnChainWallet::unReserveLastStoreOnChainWalletAddress()`
-- `StorePaymentMethod::removePaymentMethod()`,
-  `StorePaymentMethodOnChain::removePaymentMethod()`,
-  `StorePaymentMethodLightningNetwork::removePaymentMethod()` and
+- `ApiKeyClient::revokeCurrentApiKey()`, `revokeApiKey()`, `revokeApiKeyForUser()`
+- `LightningInternalNodeClient::connectToLightningNode()`, `openChannel()`
+- `LightningStoreClient::connectToLightningNode()`, `openChannel()`
+- `NotificationClient::removeNotification()`
+- `PullPaymentClient::archivePullPayment()`, `cancelPayout()`, `markPayoutAsPaid()`
+- `StoreClient::deleteStore()`
+- `StoreEmailClient::sendMail()`
+- `StoreOnChainWalletClient::unReserveLastStoreOnChainWalletAddress()`
+- `StorePaymentMethodClient::removePaymentMethod()`,
+  `StorePaymentMethodOnChainClient::removePaymentMethod()`,
+  `StorePaymentMethodLightningNetworkClient::removePaymentMethod()` and
   `AbstractStorePaymentMethodClient::removePaymentMethod()`
-- `StoreUser::addUser()`, `StoreUser::deleteUser()`
-- `User::deleteCurrentUserProfile()`, `deleteUser()`, `setUserLock()`
+- `StoreUserClient::addUser()`, `StoreUserClient::deleteUser()`
+- `UserClient::deleteCurrentUserProfile()`, `deleteUser()`, `setUserLock()`
 
 Real boolean helpers are unchanged, e.g.
-`Webhook::isIncomingWebhookRequestValid()` and
+`WebhookClient::isIncomingWebhookRequestValid()` and
 `InvoiceCheckoutOptions::isRedirectAutomatically()`.
 
 
 ## Other changes
 
-- `Result\Invoice` gains `getPaidAmount()`, `totalAmountPaid()` (alias of
+- `createApikey()` was renamed to `ApiKeyClient::createApiKey()` (camelCase).
+- `Result\InvoiceResult` gains `getPaidAmount()`, `totalAmountPaid()` (alias of
   `getPaidAmount()`) and `isFullyPaid()`, which returns true only when the
   invoice is settled/processing **and** `paidAmount` covers `amount` (compared
   with dynamic decimal precision) — a manually marked invoice that is actually
   underpaid returns false.
-- `StoreRate::getSettings(string $storeId, string $rateSource = 'primary')` and
-  `StoreRate::updateSettings(..., string $rateSource = 'primary')` accept an
+- `StoreRateClient::getSettings(string $storeId, string $rateSource = 'primary')` and
+  `StoreRateClient::updateSettings(..., string $rateSource = 'primary')` accept an
   optional `$rateSource` (`primary` or `fallback`) to read/update fallback rate
   configuration. Reading or updating `fallback` returns an error from the
   server while fallback rates are disabled.
-- `Webhook::getDeliveryRequest()` now returns the raw webhook request body.
+- `WebhookClient::getDeliveryRequest()` now returns the raw webhook request body.
   Previously it requested `/deliveries/{deliveryId}` (without `/request`) and
-  returned the delivery JSON; use `Webhook::getDelivery()` if you need the
+  returned the delivery JSON; use `WebhookClient::getDelivery()` if you need the
   delivery record.
 - `createApiKeyForUser()` / `revokeApiKeyForUser()` still use the legacy
   `/api/v1/users/{idOrEmail}/api-keys...` paths because the documented

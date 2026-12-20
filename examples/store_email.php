@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use BTCPayServer\Client\StoreEmail;
+use BTCPayServer\Client\StoreEmailClient;
 
 // Fill in with your BTCPay Server data.
 $apiKey = '';
@@ -24,7 +24,7 @@ $body = "Let's see if we can have multiple lines \n\n this should be below. \n\n
 // List all store users.
 echo "\n List email settings \n";
 try {
-    $client = new StoreEmail($host, $apiKey);
+    $client = new StoreEmailClient($host, $apiKey);
     var_dump($client->getSettings($storeId));
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();
@@ -33,7 +33,7 @@ try {
 // Update store email settings.
 echo "\n Update store email settings \n";
 try {
-    $client = new StoreEmail($host, $apiKey);
+    $client = new StoreEmailClient($host, $apiKey);
     $updated = $client->updateSettings(
         $storeId,
         $server,
@@ -53,7 +53,7 @@ try {
 // Send an email.
 echo "\n Send an email. \n:";
 try {
-    $client = new StoreEmail($host, $apiKey);
+    $client = new StoreEmailClient($host, $apiKey);
     $client->sendMail($storeId, $recipient, $subject, $body);
 } catch (\Throwable $e) {
     echo "Error: " . $e->getMessage();

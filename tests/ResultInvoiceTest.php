@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Tests;
 
-use BTCPayServer\Result\Invoice;
+use BTCPayServer\Result\InvoiceResult;
 use PHPUnit\Framework\TestCase;
 
 final class ResultInvoiceTest extends TestCase
@@ -12,9 +12,9 @@ final class ResultInvoiceTest extends TestCase
     /**
      * @param array<string, mixed> $overrides
      */
-    private function createInvoice(array $overrides = []): Invoice
+    private function createInvoice(array $overrides = []): InvoiceResult
     {
-        return new Invoice(array_merge([
+        return new InvoiceResult(array_merge([
             'id' => 'invoice-id',
             'storeId' => 'store-id',
             'amount' => '10.00',
@@ -25,9 +25,9 @@ final class ResultInvoiceTest extends TestCase
             'createdTime' => 1700000000,
             'expirationTime' => 1700000900,
             'monitoringExpiration' => 1700001800,
-            'status' => Invoice::STATUS_SETTLED,
+            'status' => InvoiceResult::STATUS_SETTLED,
             'additionalStatus' => null,
-            'availableStatusesForManualMarking' => [Invoice::STATUS_SETTLED, Invoice::STATUS_INVALID],
+            'availableStatusesForManualMarking' => [InvoiceResult::STATUS_SETTLED, InvoiceResult::STATUS_INVALID],
             'archived' => false,
         ], $overrides));
     }
@@ -49,9 +49,9 @@ final class ResultInvoiceTest extends TestCase
 
     public function testGetPaidAmountDefaultsToZeroWhenFieldIsMissing(): void
     {
-        $invoice = new Invoice([
+        $invoice = new InvoiceResult([
             'amount' => '10.00',
-            'status' => Invoice::STATUS_NEW,
+            'status' => InvoiceResult::STATUS_NEW,
         ]);
 
         $this->assertSame('0', $invoice->getPaidAmount()->__toString());
@@ -62,28 +62,28 @@ final class ResultInvoiceTest extends TestCase
         $underpaid = $this->createInvoice([
             'amount' => '0.000000019',
             'paidAmount' => '0.000000011',
-            'status' => Invoice::STATUS_SETTLED,
+            'status' => InvoiceResult::STATUS_SETTLED,
         ]);
         $this->assertFalse($underpaid->isFullyPaid());
 
         $exact = $this->createInvoice([
             'amount' => '0.000000019',
             'paidAmount' => '0.000000019',
-            'status' => Invoice::STATUS_SETTLED,
+            'status' => InvoiceResult::STATUS_SETTLED,
         ]);
         $this->assertTrue($exact->isFullyPaid());
 
         $overpaid = $this->createInvoice([
             'amount' => '0.000000019',
             'paidAmount' => '0.000000020',
-            'status' => Invoice::STATUS_PROCESSING,
+            'status' => InvoiceResult::STATUS_PROCESSING,
         ]);
         $this->assertTrue($overpaid->isFullyPaid());
 
         $underpaidDifferentDecimals = $this->createInvoice([
             'amount' => '1.000000001',
             'paidAmount' => '0.9999999999',
-            'status' => Invoice::STATUS_SETTLED,
+            'status' => InvoiceResult::STATUS_SETTLED,
         ]);
         $this->assertFalse($underpaidDifferentDecimals->isFullyPaid());
     }
@@ -108,14 +108,14 @@ final class ResultInvoiceTest extends TestCase
     public function fullyPaidCases(): array
     {
         return [
-            'settled exact' => [Invoice::STATUS_SETTLED, '10.00', true],
-            'settled overpaid' => [Invoice::STATUS_SETTLED, '10.01', true],
-            'settled underpaid' => [Invoice::STATUS_SETTLED, '9.99', false],
-            'processing fully paid' => [Invoice::STATUS_PROCESSING, '10.00', true],
-            'processing partially paid' => [Invoice::STATUS_PROCESSING, '5.00', false],
-            'new unpaid' => [Invoice::STATUS_NEW, '0', false],
-            'expired unpaid' => [Invoice::STATUS_EXPIRED, '0', false],
-            'invalid fully paid' => [Invoice::STATUS_INVALID, '10.00', false],
+            'settled exact' => [InvoiceResult::STATUS_SETTLED, '10.00', true],
+            'settled overpaid' => [InvoiceResult::STATUS_SETTLED, '10.01', true],
+            'settled underpaid' => [InvoiceResult::STATUS_SETTLED, '9.99', false],
+            'processing fully paid' => [InvoiceResult::STATUS_PROCESSING, '10.00', true],
+            'processing partially paid' => [InvoiceResult::STATUS_PROCESSING, '5.00', false],
+            'new unpaid' => [InvoiceResult::STATUS_NEW, '0', false],
+            'expired unpaid' => [InvoiceResult::STATUS_EXPIRED, '0', false],
+            'invalid fully paid' => [InvoiceResult::STATUS_INVALID, '10.00', false],
         ];
     }
 }

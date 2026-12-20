@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Tests;
 
-use BTCPayServer\Result\StoreOnChainWalletTransaction;
+use BTCPayServer\Result\StoreOnChainWalletTransactionResult;
 use PHPUnit\Framework\TestCase;
 
 final class StoreOnChainWalletTransactionTest extends TestCase
 {
     public function testGettersMatchApiResponse(): void
     {
-        $transaction = new StoreOnChainWalletTransaction([
+        $transaction = new StoreOnChainWalletTransactionResult([
             'transactionHash' => str_repeat('f', 64),
             'comment' => 'payout',
             'labels' => ['label-1'],

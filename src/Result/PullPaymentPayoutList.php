@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class PullPaymentPayoutList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\PullPaymentPayout[]
+     * @return \BTCPayServer\Result\PullPaymentPayoutResult[]
      */
     public function all(): array
     {
         $pullPaymentPayouts = [];
         foreach ($this->getData() as $pullPaymentPayoutData) {
-            $pullPaymentPayouts[] = new \BTCPayServer\Result\PullPaymentPayout($pullPaymentPayoutData);
+            $pullPaymentPayouts[] = new \BTCPayServer\Result\PullPaymentPayoutResult($pullPaymentPayoutData);
         }
         return $pullPaymentPayouts;
     }

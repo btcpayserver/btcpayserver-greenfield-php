@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Tests;
 
-use BTCPayServer\Client\PullPayment;
+use BTCPayServer\Client\PullPaymentClient;
 use BTCPayServer\Http\ClientInterface;
 use BTCPayServer\Http\Response;
 use BTCPayServer\Http\ResponseInterface;
@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 final class PullPaymentTest extends TestCase
 {
     /**
-     * @return array{0: PullPayment, 1: \ArrayObject<int, array{method: string, url: string, body: string}>}
+     * @return array{0: PullPaymentClient, 1: \ArrayObject<int, array{method: string, url: string, body: string}>}
      */
     private function createClient(): array
     {
@@ -36,7 +36,7 @@ final class PullPaymentTest extends TestCase
             }
         };
 
-        return [new PullPayment('https://example.com', 'api-key', $httpClient), $captured];
+        return [new PullPaymentClient('https://example.com', 'api-key', $httpClient), $captured];
     }
 
     public function testCreatePullPaymentMapsReorderedArgumentsToJsonBody(): void

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Tests;
 
-use BTCPayServer\Client\Health;
+use BTCPayServer\Client\HealthClient;
 use BTCPayServer\Http\ClientInterface;
 use BTCPayServer\Http\Response;
-use BTCPayServer\Result\Health as ResultHealth;
+use BTCPayServer\Result\HealthResult;
 use PHPUnit\Framework\TestCase;
 
 final class HealthTest extends TestCase
@@ -21,10 +21,10 @@ final class HealthTest extends TestCase
             $this->anything()
         )->willReturn(new Response(200, '{"synchronized":true}', []));
 
-        $client = new Health('https://example.com', 'api-key', $httpClient);
+        $client = new HealthClient('https://example.com', 'api-key', $httpClient);
         $result = $client->getHealthStatus();
 
-        $this->assertInstanceOf(ResultHealth::class, $result);
+        $this->assertInstanceOf(HealthResult::class, $result);
         $this->assertTrue($result->isSynchronized());
     }
 }

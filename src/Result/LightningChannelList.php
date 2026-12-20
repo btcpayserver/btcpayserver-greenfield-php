@@ -7,13 +7,13 @@ namespace BTCPayServer\Result;
 class LightningChannelList extends AbstractListResult
 {
     /**
-     * @return \BTCPayServer\Result\LightningChannel[]
+     * @return \BTCPayServer\Result\LightningChannelResult[]
      */
     public function all(): array
     {
         $channels = [];
         foreach ($this->getData() as $channel) {
-            $channels[] = new \BTCPayServer\Result\LightningChannel($channel);
+            $channels[] = new \BTCPayServer\Result\LightningChannelResult($channel);
         }
         return $channels;
     }
