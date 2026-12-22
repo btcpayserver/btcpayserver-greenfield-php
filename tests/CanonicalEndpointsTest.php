@@ -81,13 +81,15 @@ final class CanonicalEndpointsTest extends TestCase
         $client->updateInvoice('invoice-id', ['orderId' => 'order-1']);
         $client->getInvoice('invoice-id');
         $client->getPaymentMethods('invoice-id');
+        $client->getPaymentMethods('invoice-id', true, false);
         $client->markInvoiceStatus('invoice-id', 'Settled');
         $client->refundInvoice('invoice-id');
 
         $this->assertRequests([
             ['PUT', 'https://example.com/api/v1/invoices/invoice-id'],
             ['GET', 'https://example.com/api/v1/invoices/invoice-id'],
-            ['GET', 'https://example.com/api/v1/invoices/invoice-id/payment-methods'],
+            ['GET', 'https://example.com/api/v1/invoices/invoice-id/payment-methods?includeSensitive=false&onlyAccountedPayments=true'],
+            ['GET', 'https://example.com/api/v1/invoices/invoice-id/payment-methods?includeSensitive=true&onlyAccountedPayments=false'],
             ['POST', 'https://example.com/api/v1/invoices/invoice-id/status'],
             ['POST', 'https://example.com/api/v1/invoices/invoice-id/refund'],
         ]);
