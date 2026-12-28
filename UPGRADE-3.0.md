@@ -249,6 +249,16 @@ Real boolean helpers are unchanged, e.g.
   bool $onlyAccountedPayments = true)` accepts the two documented filter
   arguments; they are always sent as query parameters
   (`?includeSensitive=false&onlyAccountedPayments=true`).
+- New `AppsClient` covers the Point of Sale and Crowdfund app endpoints
+  (`getApps`, `getStoreApps`, `getApp`, `createPosApp`, `getPosApp`,
+  `updatePosApp`, `createCrowdfundApp`, `getCrowdfundApp`,
+  `updateCrowdfundApp`, `deleteApp`, `getAppSales`, `getAppTopItems`,
+  `uploadAppImage`, `deleteAppItemImage`) with `PosAppRequest`,
+  `CrowdfundAppRequest` request objects and matching `*Result` / `*List` classes (#104).
+  `FileDataResult` exposes `getCreatedAt()` and nullable `getUri()`,
+  `AppItemResult` exposes `getCategories()` / `getTaxRate()` (and
+  `CrowdfundAppResult::getPerks()` returns `AppItemResult[]`), and
+  `resetEveryAmount` is an integer.
 - `StoreRateClient::getSettings(string $storeId, string $rateSource = 'primary')` and
   `StoreRateClient::updateSettings(..., string $rateSource = 'primary')` accept an
   optional `$rateSource` (`primary` or `fallback`) to read/update fallback rate
