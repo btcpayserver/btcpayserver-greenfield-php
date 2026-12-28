@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Result;
 
+/**
+ * @implements \ArrayAccess<array-key, mixed>
+ */
 abstract class AbstractResult implements \ArrayAccess
 {
-    /** @var array */
-    private $data;
-
-    public function __construct(array $data)
+    public function __construct(private readonly array $data)
     {
-        $this->data = $data;
     }
 
     public function getData(): array
@@ -19,24 +18,28 @@ abstract class AbstractResult implements \ArrayAccess
         return $this->data;
     }
 
-    public function offsetExists($offset): bool
+    #[\Override]
+    public function offsetExists(mixed $offset): bool
     {
         $data = $this->getData();
         return array_key_exists($offset, $data);
     }
 
-    public function offsetGet($offset): mixed
+    #[\Override]
+    public function offsetGet(mixed $offset): mixed
     {
         $data = $this->getData();
         return $data[$offset] ?? null;
     }
 
-    public function offsetSet($offset, $value): void
+    #[\Override]
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         throw new \RuntimeException('You should not change the data in a result.');
     }
 
-    public function offsetUnset($offset): void
+    #[\Override]
+    public function offsetUnset(mixed $offset): void
     {
         throw new \RuntimeException('You should not change the data in a result.');
     }

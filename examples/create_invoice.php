@@ -59,7 +59,7 @@ try {
     // Setup custom checkout options, defaults get picked from store config.
     $checkoutOptions = new InvoiceCheckoutOptions();
     $checkoutOptions
-      ->setSpeedPolicy($checkoutOptions::SPEED_HIGH)
+      ->setSpeedPolicy($checkoutOptions::SPEED_MEDIUM)
       ->setPaymentMethods(['BTC'])
       ->setRedirectURL('https://shop.yourdomain.tld?order=38338');
 

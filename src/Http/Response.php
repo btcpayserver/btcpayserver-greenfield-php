@@ -6,32 +6,26 @@ namespace BTCPayServer\Http;
 
 class Response implements ResponseInterface
 {
-    /** @var int */
-    private $status;
-
-    /** @var string */
-    private $body;
-
-    /** @var array */
-    private $headers;
-
-    public function __construct(int $status, string $body, array $headers)
-    {
-        $this->body = $body;
-        $this->status = $status;
-        $this->headers = $headers;
+    public function __construct(
+        private readonly int $status,
+        private readonly string $body,
+        private readonly array $headers
+    ) {
     }
 
+    #[\Override]
     public function getStatus(): int
     {
         return $this->status;
     }
 
+    #[\Override]
     public function getBody(): string
     {
         return $this->body;
     }
 
+    #[\Override]
     public function getHeaders(): array
     {
         return $this->headers;

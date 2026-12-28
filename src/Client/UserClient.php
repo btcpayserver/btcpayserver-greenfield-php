@@ -40,7 +40,7 @@ class UserClient extends AbstractClient
 
     public function createUser(
         string $email,
-        string $password,
+        #[\SensitiveParameter] string $password,
         ?bool $isAdministrator = false
     ): UserResult {
         $url = $this->getApiUrl() . 'users';

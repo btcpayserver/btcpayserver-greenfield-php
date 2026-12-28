@@ -6,6 +6,7 @@ namespace BTCPayServer\Result;
 
 abstract class AbstractListResult extends AbstractResult implements \Countable
 {
+    #[\Override]
     public function count(): int
     {
         return count($this->getData());

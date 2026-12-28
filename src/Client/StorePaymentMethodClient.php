@@ -89,22 +89,10 @@ class StorePaymentMethodClient extends AbstractClient
     {
         $parts = explode('-', $paymentMethod, 2);
 
-        switch (count($parts)) {
-            case 1:
-                return [
-                  'code' => $parts[0],
-                  'type' => 'OnChain'
-                ];
-                break;
-            case 2:
-                return [
-                  'code' => $parts[0],
-                  'type' => $parts[1]
-                ];
-                break;
-            default:
-                return [];
-        }
+        return [
+            'code' => $parts[0],
+            'type' => $parts[1] ?? AbstractStorePaymentMethodClient::PAYMENT_TYPE_ONCHAIN,
+        ];
     }
 
     /**

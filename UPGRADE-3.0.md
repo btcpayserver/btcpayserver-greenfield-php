@@ -40,6 +40,13 @@ Unchanged: abstract base classes (`AbstractClient`,
 `AbstractStorePaymentMethodResult`) and the option classes
 `InvoiceCheckoutOptions` / `InvoiceReceiptOptions`.
 
+## Minimum PHP version
+
+3.0 requires **PHP 8.3** or newer (the 2.x branch remains available for PHP 8.0+
+security fixes). The code uses PHP 8.1+ readonly properties, PHP 8.2
+`#[\SensitiveParameter]` attributes, PHP 8.3 typed class constants and
+`#[\Override]`, and native parameter/property types throughout.
+
 ## Minimum BTCPay Server version
 
 All API routes changed in 3.0 are available since BTCPay Server **2.4.1**
@@ -229,6 +236,31 @@ Real boolean helpers are unchanged, e.g.
 `WebhookClient::isIncomingWebhookRequestValid()` and
 `InvoiceCheckoutOptions::isRedirectAutomatically()`.
 
+
+## Invoice checkout speed policies
+
+`InvoiceCheckoutOptions::SPEED_HIGH` is deprecated: BTCPay Server 2.5.0+
+normalizes it to `SPEED_MEDIUM` (1 confirmation). On 2.4.x it still meant 0
+confirmations for non-RBF transactions (1 confirmation for RBF). Current
+mapping: `SPEED_MEDIUM` = 1 confirmation, `SPEED_LOWMEDIUM` = 2,
+`SPEED_LOW` = 6.
+
+## Subclass compatibility
+
+Native types and attributes were added; subclasses overriding these members
+must match:
+- `CurlClient::$curlOptions` is now typed `array` and
+  `CurlClient::setCurlOptions(array $options): void`;
+  `CurlClient::initCurl(): \CurlHandle|false`.
+- `InvoiceCheckoutOptions` and `InvoiceReceiptOptions` protected properties
+  are now typed nullable (`?string`, `?int`, `?float`, `?bool`, `?array`).
+- Typed class constants must keep their type in subclasses:
+  `InvoiceResult::STATUS_*`, `InvoiceCheckoutOptions::SPEED_*`,
+  `AbstractStorePaymentMethodClient::PAYMENT_TYPE_*`,
+  `BadRequestException::STATUS`, `ForbiddenException::STATUS`.
+- `AbstractResult` `ArrayAccess` methods now declare `mixed` parameter types.
+- `#[\SensitiveParameter]` and `#[\Override]` attributes were added without
+  changing method signatures.
 
 ## Other changes
 

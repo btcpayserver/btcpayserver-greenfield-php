@@ -133,7 +133,7 @@ class WebhookClient extends AbstractClient
         string $storeId,
         string $url,
         ?array $specificEvents,
-        ?string $secret,
+        #[\SensitiveParameter] ?string $secret,
         bool $enabled = true,
         bool $automaticRedelivery = true
     ): WebhookCreatedResult {
@@ -196,7 +196,7 @@ class WebhookClient extends AbstractClient
         ?array $specificEvents,
         bool $enabled = true,
         bool $automaticRedelivery = true,
-        ?string $secret = null
+        #[\SensitiveParameter] ?string $secret = null
     ): WebhookResult {
         if ($secret === '') {
             throw new \InvalidArgumentException('Argument $secret should be NULL (keep the existing secret) or you should provide a long and safe secret string.');
@@ -243,8 +243,11 @@ class WebhookClient extends AbstractClient
      * @param string $secret The non-empty secret that's registered with the webhook in BTCPay Server as a security precaution.
      * @return bool
      */
-    public static function isIncomingWebhookRequestValid(string $requestBody, string $btcpaySigHeader, string $secret): bool
-    {
+    public static function isIncomingWebhookRequestValid(
+        string $requestBody,
+        string $btcpaySigHeader,
+        #[\SensitiveParameter] string $secret
+    ): bool {
         if ($requestBody && $btcpaySigHeader && $secret !== '') {
             $expectedHeader = 'sha256=' . hash_hmac('sha256', $requestBody, $secret);
 
