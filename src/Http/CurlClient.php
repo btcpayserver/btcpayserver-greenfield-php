@@ -11,15 +11,13 @@ use BTCPayServer\Exception\ConnectException;
  */
 class CurlClient implements ClientInterface
 {
-    protected $curlOptions = [];
+    protected array $curlOptions = [];
 
     /**
      * Inits curl session adding any additional curl options set.
-     * @return \CurlHandle|false
      */
-    protected function initCurl()
+    protected function initCurl(): \CurlHandle|false
     {
-        // We cannot set a return type here as it is "resource" for PHP < 8 and CurlHandle for PHP >= 8.
         $ch = curl_init();
         if ($ch && count($this->curlOptions)) {
             curl_setopt_array($ch, $this->curlOptions);
@@ -29,9 +27,8 @@ class CurlClient implements ClientInterface
 
     /**
      * Use this method if you need to set any special parameters like disable CURLOPT_SSL_VERIFYHOST and CURLOPT_SSL_VERIFYPEER.
-     * @return void
      */
-    public function setCurlOptions(array $options)
+    public function setCurlOptions(array $options): void
     {
         $this->curlOptions = $options;
     }
@@ -39,11 +36,12 @@ class CurlClient implements ClientInterface
     /**
      * @inheritdoc
      */
+    #[\Override]
     public function request(
         string $method,
-        string $url,
-        array  $headers = [],
-        string $body = ''
+        #[\SensitiveParameter] string $url,
+        #[\SensitiveParameter] array $headers = [],
+        #[\SensitiveParameter] string $body = ''
     ): ResponseInterface {
         $flatHeaders = [];
         foreach ($headers as $key => $value) {

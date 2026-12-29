@@ -111,7 +111,7 @@ class ApiKeyClient extends AbstractClient
     /**
      * Create a new API key for a user.
      *
-     * @param string $userId Can be user id or email.
+     * @param string $idOrMail Can be user id or email.
      * @param string $label Visible label on API key overview
      * @param array $permissions The permissions array can contain specific store id
      * e.g. btcpay.server.canmanageusers:2KxSpc9V5zDWfUbvgYiZuAfka4wUhGF96F75Ao8y4zHP
@@ -163,7 +163,7 @@ class ApiKeyClient extends AbstractClient
     /**
      * Revokes an API key for current user.
      */
-    public function revokeApiKey(string $apiKey): void
+    public function revokeApiKey(#[\SensitiveParameter] string $apiKey): void
     {
         $url = $this->getApiUrl() . 'api-keys/' . urlencode($apiKey);
         $headers = $this->getRequestHeaders();
@@ -181,8 +181,10 @@ class ApiKeyClient extends AbstractClient
     /**
      * Revokes the API key of target user.
      */
-    public function revokeApiKeyForUser(string $idOrMail, string $apiKey): void
-    {
+    public function revokeApiKeyForUser(
+        string $idOrMail,
+        #[\SensitiveParameter] string $apiKey
+    ): void {
         $url = $this->getApiUrl() . 'users/' . urlencode($idOrMail) . '/api-keys/' . urlencode($apiKey) ;
         $headers = $this->getRequestHeaders();
         $method = 'DELETE';

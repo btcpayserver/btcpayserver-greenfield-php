@@ -8,23 +8,23 @@ use BTCPayServer\Util\PreciseNumber;
 
 class InvoiceResult extends AbstractResult
 {
-    public const STATUS_NEW = 'New';
+    public const string STATUS_NEW = 'New';
 
-    public const STATUS_INVALID = 'Invalid';
+    public const string STATUS_INVALID = 'Invalid';
 
-    public const STATUS_SETTLED = 'Settled';
+    public const string STATUS_SETTLED = 'Settled';
 
-    public const STATUS_EXPIRED = 'Expired';
+    public const string STATUS_EXPIRED = 'Expired';
 
-    public const STATUS_PROCESSING = 'Processing';
+    public const string STATUS_PROCESSING = 'Processing';
 
-    public const ADDITIONAL_STATUS_PAID_PARTIAL = 'PaidPartial';
+    public const string ADDITIONAL_STATUS_PAID_PARTIAL = 'PaidPartial';
 
-    public const ADDITIONAL_STATUS_PAID_OVER = 'PaidOver';
+    public const string ADDITIONAL_STATUS_PAID_OVER = 'PaidOver';
 
-    public const ADDITIONAL_STATUS_MARKED = 'Marked';
+    public const string ADDITIONAL_STATUS_MARKED = 'Marked';
 
-    public const ADDITIONAL_STATUS_PAID_LATE = 'PaidLate';
+    public const string ADDITIONAL_STATUS_PAID_LATE = 'PaidLate';
 
     public function getId(): string
     {

@@ -6,8 +6,7 @@ namespace BTCPayServer\Util;
 
 class PreciseNumber
 {
-    /** @var string */
-    private $value;
+    private readonly string $value;
 
     public static function parseFloat(float $value, int $precision = 8): PreciseNumber
     {

@@ -13,25 +13,22 @@ use BTCPayServer\Http\Response;
 
 class AbstractClient
 {
-    /** @var string */
-    private $apiKey;
-    /** @var string */
-    private $baseUrl;
-    /** @var string */
-    private $apiPath = '/api/v1/';
-    /** @var ClientInterface */
-    private $httpClient;
+    private const string API_PATH = '/api/v1/';
 
-    public function __construct(string $baseUrl, string $apiKey, ?ClientInterface $client = null)
-    {
+    private readonly string $apiKey;
+    private readonly string $baseUrl;
+    private readonly ClientInterface $httpClient;
+
+    public function __construct(
+        string $baseUrl,
+        #[\SensitiveParameter] string $apiKey,
+        ?ClientInterface $client = null
+    ) {
         $this->baseUrl = rtrim($baseUrl, '/');
         $this->apiKey = $apiKey;
 
         // Use the $client parameter to use a custom cURL client, for example if you need to disable CURLOPT_SSL_VERIFYHOST and CURLOPT_SSL_VERIFYPEER
-        if ($client === null) {
-            $client = new CurlClient();
-        }
-        $this->httpClient = $client;
+        $this->httpClient = $client ?? new CurlClient();
     }
 
     protected function getBaseUrl(): string
@@ -41,7 +38,7 @@ class AbstractClient
 
     protected function getApiUrl(): string
     {
-        return $this->baseUrl . $this->apiPath;
+        return $this->baseUrl . self::API_PATH;
     }
 
     protected function getApiKey(): string
@@ -65,7 +62,7 @@ class AbstractClient
 
     protected function getExceptionByStatusCode(
         string $method,
-        string $url,
+        #[\SensitiveParameter] string $url,
         Response $response
     ): RequestException {
         $exceptions = [

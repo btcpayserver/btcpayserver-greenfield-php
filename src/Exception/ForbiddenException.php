@@ -6,5 +6,5 @@ namespace BTCPayServer\Exception;
 
 class ForbiddenException extends RequestException
 {
-    public const STATUS = 403;
+    public const int STATUS = 403;
 }

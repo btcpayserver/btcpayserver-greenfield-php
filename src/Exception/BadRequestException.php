@@ -6,5 +6,5 @@ namespace BTCPayServer\Exception;
 
 class BadRequestException extends RequestException
 {
-    public const STATUS = 400;
+    public const int STATUS = 400;
 }

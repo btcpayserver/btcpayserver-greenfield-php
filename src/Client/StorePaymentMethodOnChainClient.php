@@ -21,6 +21,7 @@ class StorePaymentMethodOnChainClient extends AbstractStorePaymentMethodClient
      * @return StorePaymentMethodOnChainResult[]
      * @throws \JsonException
      */
+    #[\Override]
     public function getPaymentMethods(string $storeId): array
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_ONCHAIN;
@@ -40,6 +41,7 @@ class StorePaymentMethodOnChainClient extends AbstractStorePaymentMethodClient
         }
     }
 
+    #[\Override]
     public function getPaymentMethod(string $storeId, string $cryptoCode): StorePaymentMethodOnChainResult
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_ONCHAIN . '/' . $cryptoCode;
@@ -73,6 +75,7 @@ class StorePaymentMethodOnChainClient extends AbstractStorePaymentMethodClient
      * @throws \JsonException
      *
      */
+    #[\Override]
     public function updatePaymentMethod(string $storeId, string $cryptoCode, array $settings): \BTCPayServer\Result\StorePaymentMethodOnChainResult
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_ONCHAIN . '/' . $cryptoCode;
@@ -166,6 +169,7 @@ class StorePaymentMethodOnChainClient extends AbstractStorePaymentMethodClient
      * @param string $cryptoCode e.g. BTC
      *
      */
+    #[\Override]
     public function removePaymentMethod(string $storeId, string $cryptoCode): void
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_ONCHAIN . '/' . $cryptoCode;

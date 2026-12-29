@@ -19,7 +19,7 @@ use BTCPayServer\Result\PosAppResult;
  */
 class AppsClient extends AbstractClient
 {
-    private const MAX_APP_IMAGE_SIZE = 500_000;
+    private const int MAX_APP_IMAGE_SIZE = 500_000;
 
     public function getApps(): AppList
     {

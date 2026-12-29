@@ -72,6 +72,7 @@ class AppItemResult extends AbstractResult implements \JsonSerializable
      * Allows json_encode($app->getItems()) / json_encode($app->getPerks()) to
      * produce the JSON array expected for template/perksTemplate on PUT.
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         return $this->getData();

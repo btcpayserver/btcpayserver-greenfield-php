@@ -27,7 +27,7 @@ class StoreEmailClient extends AbstractClient
         string $server,
         int $port,
         string $username,
-        string $password,
+        #[\SensitiveParameter] string $password,
         string $fromEmail,
         string $fromName,
         bool $disableCertificateCheck = false

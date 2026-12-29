@@ -14,14 +14,11 @@ namespace BTCPayServer\Client;
  */
 class InvoiceReceiptOptions
 {
-    /** @var bool|null */
-    protected $enabled;
+    protected ?bool $enabled = null;
 
-    /** @var bool|null */
-    protected $showQR;
+    protected ?bool $showQR = null;
 
-    /** @var bool|null */
-    protected $showPayments;
+    protected ?bool $showPayments = null;
 
     /**
      * Number of whole days the public receipt page stays accessible after the
@@ -29,10 +26,8 @@ class InvoiceReceiptOptions
      * minutes); 0 means indefinite access and the documented maximum is 36500
      * days. Null (default) falls back to the store's receipt setting; the
      * BTCPay Server default for stores is 90 days.
-     *
-     * @var int|null
      */
-    protected $publicReceiptExpiration;
+    protected ?int $publicReceiptExpiration = null;
 
     /**
      * @param bool|null $enabled

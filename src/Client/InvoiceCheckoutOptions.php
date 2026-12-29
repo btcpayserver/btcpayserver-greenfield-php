@@ -6,37 +6,39 @@ namespace BTCPayServer\Client;
 
 class InvoiceCheckoutOptions
 {
-    public const SPEED_HIGH = 'HighSpeed';
+    /**
+     * Legacy speed policy. BTCPay Server 2.5.0+ normalizes this to MediumSpeed
+     * (1 confirmation); on older supported versions (2.4.x) non-RBF
+     * transactions could be accepted with 0 confirmations (1 for RBF).
+     *
+     * @deprecated Use SPEED_MEDIUM instead.
+     */
+    public const string SPEED_HIGH = 'HighSpeed';
 
-    public const SPEED_MEDIUM = 'MediumSpeed';
+    /** 1 confirmation. */
+    public const string SPEED_MEDIUM = 'MediumSpeed';
 
-    public const SPEED_LOW = 'LowSpeed';
+    /** 6 confirmations. */
+    public const string SPEED_LOW = 'LowSpeed';
 
-    public const SPEED_LOWMEDIUM = 'LowMediumSpeed';
+    /** 2 confirmations. */
+    public const string SPEED_LOWMEDIUM = 'LowMediumSpeed';
 
-    /** @var string */
-    protected $speedPolicy;
+    protected ?string $speedPolicy = null;
 
-    /** @var array */
-    protected $paymentMethods;
+    protected ?array $paymentMethods = null;
 
-    /** @var int */
-    protected $expirationMinutes;
+    protected ?int $expirationMinutes = null;
 
-    /** @var int */
-    protected $monitoringMinutes;
+    protected ?int $monitoringMinutes = null;
 
-    /** @var float */
-    protected $paymentTolerance;
+    protected ?float $paymentTolerance = null;
 
-    /** @var string */
-    protected $redirectURL;
+    protected ?string $redirectURL = null;
 
-    /** @var bool */
-    protected $redirectAutomatically;
+    protected ?bool $redirectAutomatically = null;
 
-    /** @var string */
-    protected $defaultLanguage;
+    protected ?string $defaultLanguage = null;
 
     public static function create(
         ?string $speedPolicy,

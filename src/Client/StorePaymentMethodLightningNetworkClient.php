@@ -21,6 +21,7 @@ class StorePaymentMethodLightningNetworkClient extends AbstractStorePaymentMetho
      * @return  StorePaymentMethodLightningNetworkResult[]
      * @throws \JsonException
      */
+    #[\Override]
     public function getPaymentMethods(string $storeId): array
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_LIGHTNING;
@@ -40,6 +41,7 @@ class StorePaymentMethodLightningNetworkClient extends AbstractStorePaymentMetho
         }
     }
 
+    #[\Override]
     public function getPaymentMethod(string $storeId, string $cryptoCode): StorePaymentMethodLightningNetworkResult
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_LIGHTNING . '/' . $cryptoCode;
@@ -71,6 +73,7 @@ class StorePaymentMethodLightningNetworkClient extends AbstractStorePaymentMetho
      * @return StorePaymentMethodLightningNetworkResult
      * @throws \JsonException
      */
+    #[\Override]
     public function updatePaymentMethod(string $storeId, string $cryptoCode, array $settings): StorePaymentMethodLightningNetworkResult
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_LIGHTNING . '/' . $cryptoCode;
@@ -93,6 +96,7 @@ class StorePaymentMethodLightningNetworkClient extends AbstractStorePaymentMetho
      * @param string $cryptoCode
      *
      */
+    #[\Override]
     public function removePaymentMethod(string $storeId, string $cryptoCode): void
     {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/payment-methods/' . self::PAYMENT_TYPE_LIGHTNING . '/' . $cryptoCode;
