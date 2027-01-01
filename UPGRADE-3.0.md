@@ -267,9 +267,22 @@ must match:
 - `createApikey()` was renamed to `ApiKeyClient::createApiKey()` (camelCase).
 - `Result\InvoiceResult` gains `getPaidAmount()`, `totalAmountPaid()` (alias of
   `getPaidAmount()`) and `isFullyPaid()`, which returns true only when the
-  invoice is settled/processing **and** `paidAmount` covers `amount` (compared
-  with dynamic decimal precision) — a manually marked invoice that is actually
-  underpaid returns false.
+  status is `Settled`/`Processing` **and** `paidAmount` covers `amount`
+  (compared with dynamic decimal precision). `isFullyPaid()` is an amount test,
+  not settlement: `Processing` can be fully funded yet unconfirmed, while a
+  manually marked or tolerated underpayment can be `Settled` without being
+  fully paid; the server rounds `paidAmount` to the invoice currency precision.
+- `InvoiceResult::isSettled()` now returns true only when `status` is
+  `Settled`; an `Expired` invoice with `PaidLate` additional status is no
+  longer reported as settled (`isPaidLate()` remains true).
+- `InvoiceClient::refundInvoice()` replaces the scalar `$paymentMethod`
+  parameter with `?array $payoutMethods = null` (serialized as
+  `payoutMethods`; null delegates to the invoice's default payout method, an
+  explicit list is preserved). Named-argument calls using `paymentMethod`
+  must be updated.
+- New invoice methods: `archiveInvoice()`, `unarchiveInvoice()`,
+  `activatePaymentMethod()` and `getRefundTriggerData()`
+  (`InvoiceRefundTriggerDataResult`).
 - `InvoiceClient::createInvoice()` accepts two new optional arguments:
   `?InvoiceReceiptOptions $receiptOptions = null` (customize the public
   receipt: `enabled`, `showQR`, `showPayments`, `publicReceiptExpiration`

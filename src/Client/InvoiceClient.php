@@ -6,6 +6,7 @@ namespace BTCPayServer\Client;
 
 use BTCPayServer\Result\InvoiceList;
 use BTCPayServer\Result\InvoicePaymentMethodResult;
+use BTCPayServer\Result\InvoiceRefundTriggerDataResult;
 use BTCPayServer\Result\InvoiceResult;
 use BTCPayServer\Result\PullPaymentResult;
 use BTCPayServer\Util\PreciseNumber;
@@ -297,13 +298,14 @@ class InvoiceClient extends AbstractClient
     /**
      * Refund an invoice.
      *
+     * @param string[]|null $payoutMethods Payout method IDs; null lets the server choose the invoice default.
      * @see https://docs.btcpayserver.org/API/Greenfield/v1/#operation/Invoices_Refund
      * @throws \JsonException
      */
     public function refundInvoice(
         string $invoiceId,
         ?string $refundVariant = 'CurrentRate',
-        ?string $paymentMethod = 'BTC',
+        ?array $payoutMethods = null,
         ?string $name = null,
         ?string $description = null,
         ?float $subtractPercentage = 0.0,
@@ -318,7 +320,7 @@ class InvoiceClient extends AbstractClient
             [
                 'name' => $name,
                 'description' => $description,
-                'paymentMethod' => $paymentMethod,
+                'payoutMethods' => $payoutMethods === null ? null : array_values($payoutMethods),
                 'refundVariant' => $refundVariant,
                 'subtractPercentage' => $subtractPercentage,
                 'customAmount' => $customAmount?->__toString(),
@@ -336,5 +338,55 @@ class InvoiceClient extends AbstractClient
         } else {
             throw $this->getExceptionByStatusCode($method, $url, $response);
         }
+    }
+
+    public function archiveInvoice(string $invoiceId): void
+    {
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId);
+        $headers = $this->getRequestHeaders();
+        $method = 'DELETE';
+        $response = $this->getHttpClient()->request($method, $url, $headers);
+        if ($response->getStatus() !== 200) {
+            throw $this->getExceptionByStatusCode($method, $url, $response);
+        }
+    }
+
+    public function unarchiveInvoice(string $invoiceId): InvoiceResult
+    {
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId) . '/unarchive';
+        $headers = $this->getRequestHeaders();
+        $method = 'POST';
+        $response = $this->getHttpClient()->request($method, $url, $headers);
+        if ($response->getStatus() === 200) {
+            return new InvoiceResult(json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR));
+        }
+        throw $this->getExceptionByStatusCode($method, $url, $response);
+    }
+
+    public function activatePaymentMethod(string $invoiceId, string $paymentMethodId): void
+    {
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId)
+            . '/payment-methods/' . urlencode($paymentMethodId) . '/activate';
+        $headers = $this->getRequestHeaders();
+        $method = 'POST';
+        $response = $this->getHttpClient()->request($method, $url, $headers);
+        if ($response->getStatus() !== 200) {
+            throw $this->getExceptionByStatusCode($method, $url, $response);
+        }
+    }
+
+    public function getRefundTriggerData(string $invoiceId, string $paymentMethodId): InvoiceRefundTriggerDataResult
+    {
+        $url = $this->getApiUrl() . 'invoices/' . urlencode($invoiceId)
+            . '/refund/' . urlencode($paymentMethodId);
+        $headers = $this->getRequestHeaders();
+        $method = 'GET';
+        $response = $this->getHttpClient()->request($method, $url, $headers);
+        if ($response->getStatus() === 200) {
+            return new InvoiceRefundTriggerDataResult(
+                json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR)
+            );
+        }
+        throw $this->getExceptionByStatusCode($method, $url, $response);
     }
 }
