@@ -14,8 +14,9 @@ class ServerInfoResult extends AbstractResult
     /**
      * Checks whether this server version is at least $version.
      *
-     * Build metadata and suffixes (e.g. "+abc1234", "-preview.1") are ignored,
-     * so "2.5.1+abc1234" is compared as "2.5.1".
+     * Build metadata (e.g. "+abc1234") is ignored, while prerelease suffixes
+     * (e.g. "-rc.1") are preserved so a release candidate does not count as
+     * the stable release.
      */
     public function isVersionAtLeast(string $version): bool
     {
@@ -29,11 +30,9 @@ class ServerInfoResult extends AbstractResult
     private static function normalizeVersion(string $version): string
     {
         $version = trim($version);
-        if (preg_match('/^\d+(?:\.\d+)*/', $version, $matches) === 1) {
-            return $matches[0];
-        }
+        $plusPos = strpos($version, '+');
 
-        return $version;
+        return $plusPos === false ? $version : substr($version, 0, $plusPos);
     }
 
     /**

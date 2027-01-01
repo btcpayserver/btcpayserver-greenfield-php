@@ -11,7 +11,7 @@ class ApiKeyClient extends AbstractClient
     /**
      * Create a URL you can send the user to. He/she will be prompted to create an API key that corresponds with your needs.
      */
-    public static function getAuthorizeUrl(string $baseUrl, array $permissions, ?string $applicationName, ?bool $strict, ?bool $selectiveStores, ?string $redirectToUrlAfterCreation, ?string $applicationIdentifier): string
+    public static function getAuthorizeUrl(string $baseUrl, array $permissions, ?string $applicationName, ?bool $strict, ?bool $selectiveStores, ?string $redirectToUrlAfterCreation): string
     {
         $url = rtrim($baseUrl, '/') . '/api-keys/authorize';
 
@@ -21,7 +21,6 @@ class ApiKeyClient extends AbstractClient
         $params['strict'] = $strict;
         $params['selectiveStores'] = $selectiveStores;
         $params['redirect'] = $redirectToUrlAfterCreation;
-        $params['applicationIdentifier'] = $applicationIdentifier;
 
         // Take out NULL values
         $params = array_filter($params, function ($value) {
@@ -81,23 +80,34 @@ class ApiKeyClient extends AbstractClient
     /**
      * Create a new API key for current user.
      *
-     * @param string $label Visible label on API key overview
-     * @param array $permissions The permissions array can contain specific store id
+     * @param string|null $label Visible label on API key overview
+     * @param array|null $permissions The permissions array can contain specific store id
      * e.g. btcpay.server.canmanageusers:2KxSpc9V5zDWfUbvgYiZuAfka4wUhGF96F75Ao8y4zHP
+     * @param int|null $expiresAt Expiration time in Unix seconds, or null for no expiration
+     * @param string|null $pathPolicy Optional API key path policy (ALLOW/DENY lines)
      */
-    public function createApiKey(?string $label = null, ?array $permissions = null): ApiKeyResult
-    {
+    public function createApiKey(
+        ?string $label = null,
+        ?array $permissions = null,
+        ?int $expiresAt = null,
+        ?string $pathPolicy = null
+    ): ApiKeyResult {
         $url = $this->getApiUrl() . 'api-keys';
         $headers = $this->getRequestHeaders();
         $method = 'POST';
 
-        $body = json_encode(
-            [
-                'label' => $label,
-                'permissions' => $permissions
-            ],
-            JSON_THROW_ON_ERROR
-        );
+        $request = [
+            'label' => $label,
+            'permissions' => $permissions,
+        ];
+        if ($expiresAt !== null) {
+            $request['expiresAt'] = $expiresAt;
+        }
+        if ($pathPolicy !== null) {
+            $request['pathPolicy'] = $pathPolicy;
+        }
+
+        $body = json_encode($request, JSON_THROW_ON_ERROR);
 
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
@@ -111,27 +121,36 @@ class ApiKeyClient extends AbstractClient
     /**
      * Create a new API key for a user.
      *
-     * @param string $idOrMail Can be user id or email.
-     * @param string $label Visible label on API key overview
-     * @param array $permissions The permissions array can contain specific store id
+     * @param string $idOrEmail Can be user id or email.
+     * @param string|null $label Visible label on API key overview
+     * @param array|null $permissions The permissions array can contain specific store id
      * e.g. btcpay.server.canmanageusers:2KxSpc9V5zDWfUbvgYiZuAfka4wUhGF96F75Ao8y4zHP
+     * @param int|null $expiresAt Expiration time in Unix seconds, or null for no expiration
+     * @param string|null $pathPolicy Optional API key path policy (ALLOW/DENY lines)
      */
     public function createApiKeyForUser(
-        string $idOrMail,
+        string $idOrEmail,
         ?string $label = null,
-        ?array $permissions = null
+        ?array $permissions = null,
+        ?int $expiresAt = null,
+        ?string $pathPolicy = null
     ): ApiKeyResult {
-        $url = $this->getApiUrl() . 'users/' . urlencode($idOrMail) . '/api-keys';
+        $url = $this->getApiUrl() . 'api-keys/users/' . urlencode($idOrEmail);
         $headers = $this->getRequestHeaders();
         $method = 'POST';
 
-        $body = json_encode(
-            [
-                'label' => $label,
-                'permissions' => $permissions
-            ],
-            JSON_THROW_ON_ERROR
-        );
+        $request = [
+            'label' => $label,
+            'permissions' => $permissions,
+        ];
+        if ($expiresAt !== null) {
+            $request['expiresAt'] = $expiresAt;
+        }
+        if ($pathPolicy !== null) {
+            $request['pathPolicy'] = $pathPolicy;
+        }
+
+        $body = json_encode($request, JSON_THROW_ON_ERROR);
 
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
@@ -161,11 +180,11 @@ class ApiKeyClient extends AbstractClient
     }
 
     /**
-     * Revokes an API key for current user.
+     * Revokes an API key by its ID (not the API key secret).
      */
-    public function revokeApiKey(#[\SensitiveParameter] string $apiKey): void
+    public function revokeApiKey(#[\SensitiveParameter] string $apiKeyId): void
     {
-        $url = $this->getApiUrl() . 'api-keys/' . urlencode($apiKey);
+        $url = $this->getApiUrl() . 'api-keys/' . urlencode($apiKeyId);
         $headers = $this->getRequestHeaders();
         $method = 'DELETE';
         $response = $this->getHttpClient()->request($method, $url, $headers);
@@ -179,13 +198,13 @@ class ApiKeyClient extends AbstractClient
 
 
     /**
-     * Revokes the API key of target user.
+     * Revokes the API key ID of the target user.
      */
     public function revokeApiKeyForUser(
-        string $idOrMail,
-        #[\SensitiveParameter] string $apiKey
+        string $idOrEmail,
+        #[\SensitiveParameter] string $apiKeyId
     ): void {
-        $url = $this->getApiUrl() . 'users/' . urlencode($idOrMail) . '/api-keys/' . urlencode($apiKey) ;
+        $url = $this->getApiUrl() . 'api-keys/users/' . urlencode($idOrEmail) . '/' . urlencode($apiKeyId);
         $headers = $this->getRequestHeaders();
         $method = 'DELETE';
         $response = $this->getHttpClient()->request($method, $url, $headers);

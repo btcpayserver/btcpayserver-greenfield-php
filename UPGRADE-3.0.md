@@ -49,10 +49,10 @@ security fixes). The code uses PHP 8.1+ readonly properties, PHP 8.2
 
 ## Minimum BTCPay Server version
 
-All API routes changed in 3.0 are available since BTCPay Server **2.4.1**
-(store-less invoices, pull-payment archive and webhooks: 2.4.0; store-less
-payouts: 2.4.1; rate configuration `{rateSource}`: 2.1.2). The minimum
-supported server version is **2.4.2** due to security fixes in that release.
+3.0 requires BTCPay Server **2.5.1** or newer. It uses canonical Greenfield
+routes only and does not support older servers; upgrade BTCPay Server before
+migrating to library 3.x. Use `ServerClient::isCompatible()` to verify the
+server version at integration setup.
 
 ## Breaking change: `$storeId` removed from store-less endpoints
 
@@ -239,11 +239,10 @@ Real boolean helpers are unchanged, e.g.
 
 ## Invoice checkout speed policies
 
-`InvoiceCheckoutOptions::SPEED_HIGH` is deprecated: BTCPay Server 2.5.0+
-normalizes it to `SPEED_MEDIUM` (1 confirmation). On 2.4.x it still meant 0
-confirmations for non-RBF transactions (1 confirmation for RBF). Current
-mapping: `SPEED_MEDIUM` = 1 confirmation, `SPEED_LOWMEDIUM` = 2,
-`SPEED_LOW` = 6.
+`InvoiceCheckoutOptions::SPEED_HIGH` is deprecated: BTCPay Server 2.5.1
+normalizes it to `SPEED_MEDIUM` (1 confirmation); no zero-confirmation option
+remains. Current mapping: `SPEED_MEDIUM` = 1 confirmation,
+`SPEED_LOWMEDIUM` = 2, `SPEED_LOW` = 6.
 
 ## Subclass compatibility
 
@@ -300,7 +299,19 @@ must match:
   Previously it requested `/deliveries/{deliveryId}` (without `/request`) and
   returned the delivery JSON; use `WebhookClient::getDelivery()` if you need the
   delivery record.
-- `createApiKeyForUser()` / `revokeApiKeyForUser()` still use the legacy
-  `/api/v1/users/{idOrEmail}/api-keys...` paths because the documented
-  `/api/v1/api-keys/users/...` routes only exist since BTCPay Server 2.5.1.
-- Minimum supported BTCPay Server version: **2.4.2**.
+- `ApiKeyClient::createApiKeyForUser()` now uses
+  `POST /api/v1/api-keys/users/{idOrEmail}` and
+  `revokeApiKeyForUser()` uses
+  `DELETE /api/v1/api-keys/users/{idOrEmail}/{apiKeyId}`.
+- `ApiKeyClient::revokeApiKey()` and `revokeApiKeyForUser()` now accept
+  `$apiKeyId` instead of `$apiKey`. Pass the ID returned by
+  `ApiKeyResult::getId()`, not the API key secret.
+- `ApiKeyClient::createApiKeyForUser()` / `revokeApiKeyForUser()` parameter
+  `$idOrMail` was renamed to `$idOrEmail` to match the server route; update
+  named-argument calls.
+- `ApiKeyResult` adds `getId()`, `getCreated()`, `getExpiresAt()` and
+  `getPathPolicy()`. `createApiKey()` / `createApiKeyForUser()` accept
+  optional `$expiresAt` and `$pathPolicy`.
+- `ApiKeyClient::getAuthorizeUrl()` no longer accepts
+  `$applicationIdentifier` (the parameter and query key were removed).
+- Minimum supported BTCPay Server version: **2.5.1**.

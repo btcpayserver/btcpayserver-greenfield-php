@@ -23,7 +23,13 @@ class RequestException extends BTCPayException
      */
     private static function redactUrl(string $url): string
     {
-        $redacted = preg_replace('#(/api-keys/(?!current(?:[/?]|$)))[^/?]+#', '$1***', $url);
+        // Canonical user API-key path: /api-keys/users/{idOrEmail}/{apiKeyId}
+        $redacted = preg_replace('#(/api-keys/users/[^/?]+)/[^/?]+#', '$1/***', $url);
+        $redacted = preg_replace(
+            '#(/api-keys/(?!current(?:[/?]|$)|users(?:[/?]|$)))[^/?]+#',
+            '$1***',
+            $redacted ?? $url
+        );
 
         return $redacted ?? $url;
     }

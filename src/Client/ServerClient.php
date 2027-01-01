@@ -11,7 +11,7 @@ class ServerClient extends AbstractClient
     /**
      * Minimum BTCPay Server version supported by the 3.x client.
      */
-    public const string MINIMUM_SERVER_VERSION = '2.4.2';
+    public const string MINIMUM_SERVER_VERSION = '2.5.1';
 
     public function getInfo(): ServerInfoResult
     {
@@ -40,7 +40,7 @@ class ServerClient extends AbstractClient
      *
      * Performs one HTTP request to /api/v1/server/info. Returns false when the
      * server is older than $minimumVersion (defaults to MINIMUM_SERVER_VERSION,
-     * currently 2.4.2). Callers decide whether to warn or throw.
+     * currently 2.5.1). Callers decide whether to warn or throw.
      */
     public function isCompatible(?string $minimumVersion = null): bool
     {
