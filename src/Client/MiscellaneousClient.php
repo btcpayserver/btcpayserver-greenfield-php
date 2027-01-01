@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace BTCPayServer\Client;
 
 use BTCPayServer\Result\InvoiceCheckoutHTMLResult;
-use BTCPayServer\Result\LanguageCodeList;
 use BTCPayServer\Result\PermissionMetadataResult;
 use BTCPayServer\Result\RateSourceList;
 
@@ -21,23 +20,6 @@ class MiscellaneousClient extends AbstractClient
 
         if ($response->getStatus() === 200) {
             return new PermissionMetadataResult(
-                json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR)
-            );
-        } else {
-            throw $this->getExceptionByStatusCode($method, $url, $response);
-        }
-    }
-
-    public function getLanguageCodes(): LanguageCodeList
-    {
-        $url = $this->getBaseUrl() . '/misc/lang';
-        $headers = $this->getRequestHeaders();
-        $method = 'GET';
-
-        $response = $this->getHttpClient()->request($method, $url, $headers);
-
-        if ($response->getStatus() === 200) {
-            return new LanguageCodeList(
                 json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR)
             );
         } else {
