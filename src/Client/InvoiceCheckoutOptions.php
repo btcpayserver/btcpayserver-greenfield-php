@@ -6,15 +6,6 @@ namespace BTCPayServer\Client;
 
 class InvoiceCheckoutOptions
 {
-    /**
-     * Legacy speed policy. BTCPay Server 2.5.0+ normalizes this to MediumSpeed
-     * (1 confirmation); on older supported versions (2.4.x) non-RBF
-     * transactions could be accepted with 0 confirmations (1 for RBF).
-     *
-     * @deprecated Use SPEED_MEDIUM instead.
-     */
-    public const string SPEED_HIGH = 'HighSpeed';
-
     /** 1 confirmation. */
     public const string SPEED_MEDIUM = 'MediumSpeed';
 
@@ -38,8 +29,6 @@ class InvoiceCheckoutOptions
 
     protected ?bool $redirectAutomatically = null;
 
-    protected ?string $defaultLanguage = null;
-
     public static function create(
         ?string $speedPolicy,
         ?array $paymentMethods,
@@ -47,8 +36,7 @@ class InvoiceCheckoutOptions
         ?int $monitoringMinutes,
         ?float $paymentTolerance,
         ?string $redirectURL,
-        ?bool $redirectAutomatically,
-        ?string $defaultLanguage
+        ?bool $redirectAutomatically
     ) {
         $options = new InvoiceCheckoutOptions();
         $options->setSpeedPolicy($speedPolicy);
@@ -58,7 +46,6 @@ class InvoiceCheckoutOptions
         $options->paymentTolerance = $paymentTolerance;
         $options->redirectURL = $redirectURL;
         $options->redirectAutomatically = $redirectAutomatically;
-        $options->defaultLanguage = $defaultLanguage;
         return $options;
     }
 
@@ -72,7 +59,7 @@ class InvoiceCheckoutOptions
         if ($speedPolicy) {
             if (!in_array(
                 $speedPolicy,
-                [self::SPEED_HIGH, self::SPEED_MEDIUM, self::SPEED_LOW, self::SPEED_LOWMEDIUM],
+                [self::SPEED_MEDIUM, self::SPEED_LOW, self::SPEED_LOWMEDIUM],
                 true
             )) {
                 throw new \InvalidArgumentException('Passed value for speedPolicy is not allowed.');
@@ -148,16 +135,6 @@ class InvoiceCheckoutOptions
         return $this;
     }
 
-    public function getDefaultLanguage(): ?string
-    {
-        return $this->defaultLanguage;
-    }
-
-    public function setDefaultLanguage(?string $defaultLanguage): self
-    {
-        $this->defaultLanguage = $defaultLanguage;
-        return $this;
-    }
 
     /**
      * Converts the whole object incl. protected and private properties to an array.

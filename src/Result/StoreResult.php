@@ -102,12 +102,6 @@ class StoreResult extends AbstractResult
         return $data['recommendedFeeBlockTarget'];
     }
 
-    public function getDefaultLang(): string
-    {
-        $data = $this->getData();
-        return $data['defaultLang'];
-    }
-
     public function getCustomLogo(): string
     {
         $data = $this->getData();
@@ -130,12 +124,6 @@ class StoreResult extends AbstractResult
     {
         $data = $this->getData();
         return $data['networkFeeMode'];
-    }
-
-    public function payJoinEnabled(): bool
-    {
-        $data = $this->getData();
-        return $data['payJoinEnabled'];
     }
 
     public function lazyPaymentMethods(): bool

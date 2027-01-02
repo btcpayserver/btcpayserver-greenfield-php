@@ -239,11 +239,31 @@ Real boolean helpers are unchanged, e.g.
 
 ## Invoice checkout speed policies
 
-`InvoiceCheckoutOptions::SPEED_HIGH` is deprecated: BTCPay Server 2.5.0+
-normalizes it to `SPEED_MEDIUM` (1 confirmation). On 2.4.x it still meant 0
-confirmations for non-RBF transactions (1 confirmation for RBF). Current
-mapping: `SPEED_MEDIUM` = 1 confirmation, `SPEED_LOWMEDIUM` = 2,
-`SPEED_LOW` = 6.
+`InvoiceCheckoutOptions::SPEED_HIGH` was removed: use `SPEED_MEDIUM` for one
+confirmation. No zero-confirmation option remains. Current mapping:
+`SPEED_MEDIUM` = 1 confirmation, `SPEED_LOWMEDIUM` = 2, `SPEED_LOW` = 6.
+
+## Removed obsolete 2.x parameters and classes
+
+- `MiscellaneousClient::getLanguageCodes()` was removed together with
+  `Result\LanguageCodeList` and `Result\LanguageCodeResult`; `/misc/lang` no
+  longer exists on BTCPay Server 2.5.1. There is no direct Greenfield API
+  replacement.
+- Checkout option `InvoiceCheckoutOptions::$defaultLanguage` was removed along
+  with `getDefaultLanguage()` and `setDefaultLanguage()`; `create()` no longer
+  accepts `$defaultLanguage`.
+- Store parameters `defaultLang`, `autodetectLanguage` and `payJoinEnabled`
+  were removed from `StoreClient::createStore()` / `updateStore()` and their
+  payloads; `StoreResult::getDefaultLang()` and `StoreResult::payJoinEnabled()`
+  were removed.
+
+  **Migration warning:** removing parameters from the middle of these long
+  signatures changes the position of every subsequent argument. Existing
+  positional calls may silently assign values to different store settings
+  (for example the old `defaultLang` argument becomes `customLogo`). Review
+  all `createStore()` / `updateStore()` calls and migrate them to named
+  arguments.
+- `InvoiceCheckoutOptions::SPEED_HIGH` was removed; use `SPEED_MEDIUM`.
 
 ## Subclass compatibility
 
