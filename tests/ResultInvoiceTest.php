@@ -118,4 +118,22 @@ final class ResultInvoiceTest extends TestCase
             'invalid fully paid' => [InvoiceResult::STATUS_INVALID, '10.00', false],
         ];
     }
+
+    public function testExpiredPaidLateInvoiceIsNotSettled(): void
+    {
+        $invoice = $this->createInvoice([
+            'status' => InvoiceResult::STATUS_EXPIRED,
+            'additionalStatus' => InvoiceResult::ADDITIONAL_STATUS_PAID_LATE,
+        ]);
+
+        $this->assertTrue($invoice->isExpired());
+        $this->assertTrue($invoice->isPaidLate());
+        $this->assertFalse($invoice->isSettled());
+    }
+
+    public function testSettledInvoiceIsSettled(): void
+    {
+        $this->assertTrue($this->createInvoice(['status' => InvoiceResult::STATUS_SETTLED])->isSettled());
+        $this->assertFalse($this->createInvoice(['status' => InvoiceResult::STATUS_PROCESSING])->isSettled());
+    }
 }

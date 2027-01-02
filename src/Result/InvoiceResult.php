@@ -50,10 +50,11 @@ class InvoiceResult extends AbstractResult
     }
 
     /**
-     * True when the invoice is settled or processing and the paid amount
-     * covers the invoice amount. Unlike isSettled(), this checks the actual
-     * paid amount, so an invoice manually marked as settled while underpaid
-     * returns false.
+     * True when the status is Settled or Processing and paidAmount covers
+     * amount. This is an amount test, not settlement: Processing can be fully
+     * funded yet unconfirmed, while a manually marked or tolerated
+     * underpayment can be Settled without being fully paid. The server rounds
+     * paidAmount to the invoice currency's precision.
      */
     public function isFullyPaid(): bool
     {
@@ -124,10 +125,13 @@ class InvoiceResult extends AbstractResult
         return $data['status'] === self::STATUS_NEW;
     }
 
+    /**
+     * True only when status is Settled. An Expired invoice with the PaidLate
+     * additional status is not settled; check isPaidLate() separately.
+     */
     public function isSettled(): bool
     {
-        $data = $this->getData();
-        return $data['status'] === self::STATUS_SETTLED || $data['additionalStatus'] === self::ADDITIONAL_STATUS_PAID_LATE;
+        return $this->getStatus() === self::STATUS_SETTLED;
     }
 
     public function getStatus(): string
