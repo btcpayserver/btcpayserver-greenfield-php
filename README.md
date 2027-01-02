@@ -18,10 +18,132 @@ Methods that return a Unix timestamp always end with `Timestamp` like `getReceiv
 - Requires PHP 8.3 and up. End-of-life'd versions will not be actively supported.
 - All calls needed for eCommerce are included, but there are more we still need to add.
 
-## TODO
-- convert examples to tests
-- Getters and setters
-- Expand beyond the eCommerce related API calls and make this library 100% complete.
+## Requirements
+- PHP 8.3 or newer
+- BTCPay Server 2.5.1 or newer
+- PHP extensions `curl`, `json`, `mbstring` and `bcmath`
+
+## Quick start
+
+```php
+require __DIR__ . '/vendor/autoload.php';
+
+use BTCPayServer\Client\ServerClient;
+
+$baseUrl = 'https://your.btcpay-server.tld';
+$apiKey = getenv('BTCPAY_API_KEY') ?: '';
+
+$server = new ServerClient($baseUrl, $apiKey);
+if (!$server->isCompatible()) {
+    throw new RuntimeException('BTCPay Server 2.5.1 or newer is required.');
+}
+```
+
+Use an API key with the least permissions required for the integration.
+
+## Usage examples
+
+### Creating an invoice
+
+```php
+use BTCPayServer\Client\InvoiceCheckoutOptions;
+use BTCPayServer\Client\InvoiceClient;
+use BTCPayServer\Util\PreciseNumber;
+
+$invoiceClient = new InvoiceClient($baseUrl, $apiKey);
+
+$checkoutOptions = (new InvoiceCheckoutOptions())
+    ->setSpeedPolicy(InvoiceCheckoutOptions::SPEED_MEDIUM)
+    ->setPaymentMethods(['BTC-CHAIN'])
+    ->setRedirectURL('https://merchant.example.com/order/123')
+    ->setRedirectAutomatically(true);
+
+$invoice = $invoiceClient->createInvoice(
+    storeId: 'your-store-id',
+    currency: 'USD',
+    amount: PreciseNumber::parseString('10.00'),
+    orderId: 'order-123',
+    checkoutOptions: $checkoutOptions,
+);
+
+header('Location: ' . $invoice->getCheckoutLink());
+```
+
+`InvoiceCheckoutOptions::SPEED_MEDIUM` means one confirmation. Use
+`SPEED_LOWMEDIUM` for two confirmations and `SPEED_LOW` for six.
+
+### Processing a webhook securely
+
+```php
+use BTCPayServer\Client\InvoiceClient;
+use BTCPayServer\Client\WebhookClient;
+
+$rawBody = file_get_contents('php://input');
+$signature = $_SERVER['HTTP_BTCPAY_SIG'] ?? '';
+$webhookSecret = getenv('BTCPAY_WEBHOOK_SECRET') ?: '';
+
+if (!WebhookClient::isIncomingWebhookRequestValid($rawBody, $signature, $webhookSecret)) {
+    http_response_code(401);
+    exit;
+}
+
+$event = json_decode($rawBody, true, 512, JSON_THROW_ON_ERROR);
+if (($event['type'] ?? null) !== 'InvoiceSettled') {
+    http_response_code(200);
+    exit;
+}
+
+$invoiceId = $event['invoiceId'] ?? null;
+if (!is_string($invoiceId) || $invoiceId === '') {
+    http_response_code(400);
+    exit;
+}
+
+// Reload fresh data from the API; webhook payloads can be stale or replayed.
+$invoice = (new InvoiceClient($baseUrl, $apiKey))->getInvoice($invoiceId);
+
+$expectedStoreId = 'your-store-id';
+$expectedOrderId = 'order-123';
+$metadata = $invoice->getData()['metadata'] ?? [];
+
+if (
+    ($invoice->getData()['storeId'] ?? null) !== $expectedStoreId
+    || ($metadata['orderId'] ?? null) !== $expectedOrderId
+    || $invoice->getCurrency() !== 'USD'
+    || !$invoice->isSettled()
+) {
+    http_response_code(400);
+    exit;
+}
+
+// Fulfil the order idempotently, e.g. with a unique constraint on invoiceId/orderId.
+http_response_code(200);
+```
+
+### Handling API errors
+
+```php
+use BTCPayServer\Exception\BadRequestException;
+use BTCPayServer\Exception\ForbiddenException;
+use BTCPayServer\Exception\RequestException;
+
+try {
+    $invoice = (new InvoiceClient($baseUrl, $apiKey))->getInvoice('invoice-id');
+} catch (BadRequestException $e) {
+    // Validation error (HTTP 400); inspect the API error response.
+} catch (ForbiddenException $e) {
+    // Missing permission or API key path policy denial (HTTP 403).
+} catch (RequestException $e) {
+    // Other HTTP error; getCode() returns the HTTP status code.
+}
+```
+
+Do not log API keys, webhook secrets, raw request headers or customer
+credentials. The client redacts API key path segments in exception URLs and
+marks secret parameters with `#[\SensitiveParameter]`.
+
+The automated test suite documents request construction, response handling
+and edge cases for the clients.
 
 ## Testing
 Run the offline unit tests with `composer test` (or `vendor/bin/phpunit --testsuite unit`).
