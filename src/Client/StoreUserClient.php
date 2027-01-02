@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BTCPayServer\Client;
 
+use BTCPayServer\Result\AddStoreUserResult;
 use BTCPayServer\Result\StoreUserList;
 
 class StoreUserClient extends AbstractClient
@@ -25,16 +26,18 @@ class StoreUserClient extends AbstractClient
     public function addUser(
         string $storeId,
         string $userId,
-        string $role
-    ): void {
+        string $role,
+        bool $requireInvitation = true
+    ): AddStoreUserResult {
         $url = $this->getApiUrl() . 'stores/' . urlencode($storeId) . '/users';
         $headers = $this->getRequestHeaders();
         $method = 'POST';
 
         $body = json_encode(
             [
-                "userId" => $userId,
-                "role" => $role,
+                'id' => $userId,
+                'storeRole' => $role,
+                'requireInvitation' => $requireInvitation,
             ],
             JSON_THROW_ON_ERROR
         );
@@ -42,10 +45,11 @@ class StoreUserClient extends AbstractClient
         $response = $this->getHttpClient()->request($method, $url, $headers, $body);
 
         if ($response->getStatus() === 200) {
-            return;
-        } else {
-            throw $this->getExceptionByStatusCode($method, $url, $response);
+            return new AddStoreUserResult(
+                json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR)
+            );
         }
+        throw $this->getExceptionByStatusCode($method, $url, $response);
     }
 
 

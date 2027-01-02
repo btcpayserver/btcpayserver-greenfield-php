@@ -9,7 +9,7 @@ use BTCPayServer\Exception\ForbiddenException;
 use BTCPayServer\Exception\RequestException;
 use BTCPayServer\Http\ClientInterface;
 use BTCPayServer\Http\CurlClient;
-use BTCPayServer\Http\Response;
+use BTCPayServer\Http\ResponseInterface;
 
 class AbstractClient
 {
@@ -63,7 +63,7 @@ class AbstractClient
     protected function getExceptionByStatusCode(
         string $method,
         #[\SensitiveParameter] string $url,
-        Response $response
+        ResponseInterface $response
     ): RequestException {
         $exceptions = [
             ForbiddenException::STATUS => ForbiddenException::class,

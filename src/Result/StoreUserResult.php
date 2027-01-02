@@ -6,15 +6,21 @@ namespace BTCPayServer\Result;
 
 class StoreUserResult extends AbstractResult
 {
-    public function getUserId(): string
+    public function getId(): string
     {
         $data = $this->getData();
-        return $data['userId'];
+        return $data['id'];
     }
 
-    public function getRole(): string
+    public function getEmail(): string
     {
         $data = $this->getData();
-        return $data['role'];
+        return $data['email'];
+    }
+
+    public function getRoleId(): string
+    {
+        $data = $this->getData();
+        return $data['roleId'];
     }
 }

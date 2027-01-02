@@ -229,7 +229,7 @@ Affected methods:
   `StorePaymentMethodOnChainClient::removePaymentMethod()`,
   `StorePaymentMethodLightningNetworkClient::removePaymentMethod()` and
   `AbstractStorePaymentMethodClient::removePaymentMethod()`
-- `StoreUserClient::addUser()`, `StoreUserClient::deleteUser()`
+- `StoreUserClient::deleteUser()`
 - `UserClient::deleteCurrentUserProfile()`, `deleteUser()`, `setUserLock()`
 
 Real boolean helpers are unchanged, e.g.
@@ -303,4 +303,17 @@ must match:
 - `createApiKeyForUser()` / `revokeApiKeyForUser()` still use the legacy
   `/api/v1/users/{idOrEmail}/api-keys...` paths because the documented
   `/api/v1/api-keys/users/...` routes only exist since BTCPay Server 2.5.1.
+- `AbstractClient::getExceptionByStatusCode()` now accepts
+  `ResponseInterface` (previously concrete `Response`); subclasses overriding
+  it must update the parameter type. Alternate `ClientInterface` response
+  implementations now map error statuses to `RequestException` instead of
+  producing a `TypeError`.
+- `StoreUserResult` getters now read the actual API fields: `getId()` (`id`),
+  `getEmail()` (`email`) and `getRoleId()` (`roleId`) replace `getUserId()`
+  and `getRole()`. `StoreUserClient::addUser()` sends `id`, `storeRole` and
+  optional `requireInvitation` (default `true`), changes return type from
+  `bool` to `AddStoreUserResult` (with `getStoreInvitation()` returning
+  `StoreInvitationResult|null`), and distinguishes an invitation from
+  immediate membership. Passing `requireInvitation=false` requires server
+  settings permission on BTCPay Server.
 - Minimum supported BTCPay Server version: **2.4.2**.
