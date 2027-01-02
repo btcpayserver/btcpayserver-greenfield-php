@@ -62,7 +62,7 @@ final class ServerClientTest extends TestCase
     {
         $client = $this->client();
 
-        $this->assertSame('2.4.2', ServerClient::MINIMUM_SERVER_VERSION);
+        $this->assertSame('2.5.1', ServerClient::MINIMUM_SERVER_VERSION);
         $this->assertTrue($client->isCompatible());
         $this->assertSame(
             [['GET', 'https://example.com/api/v1/server/info']],
@@ -73,7 +73,7 @@ final class ServerClientTest extends TestCase
     public function testIsCompatibleReturnsFalseForOlderServer(): void
     {
         $client = $this->client();
-        $this->httpClient->body = '{"version":"2.4.1+deadbeef"}';
+        $this->httpClient->body = '{"version":"2.5.0+deadbeef"}';
 
         $this->assertFalse($client->isCompatible());
     }
@@ -87,17 +87,20 @@ final class ServerClientTest extends TestCase
         $this->assertCount(2, $this->requests);
     }
 
-    public function testServerInfoResultIsVersionAtLeastIgnoresBuildMetadataAndSuffixes(): void
+    public function testServerInfoResultIsVersionAtLeastHandlesBuildMetadataAndPrereleases(): void
     {
         $info = new ServerInfoResult(['version' => '2.5.1+abc1234']);
 
         $this->assertSame('2.5.1+abc1234', $info->getVersion());
-        $this->assertTrue($info->isVersionAtLeast('2.4.2'));
         $this->assertTrue($info->isVersionAtLeast('2.5.1'));
         $this->assertFalse($info->isVersionAtLeast('2.5.2'));
         $this->assertTrue($info->isVersionAtLeast('2.5.1+otherbuild'));
 
-        $preview = new ServerInfoResult(['version' => '2.4.2-preview.1']);
-        $this->assertTrue($preview->isVersionAtLeast('2.4.2'));
+        $older = new ServerInfoResult(['version' => '2.5.0+deadbeef']);
+        $this->assertFalse($older->isVersionAtLeast('2.5.1'));
+
+        $prerelease = new ServerInfoResult(['version' => '2.5.1-rc.1']);
+        $this->assertFalse($prerelease->isVersionAtLeast('2.5.1'));
+        $this->assertTrue($prerelease->isVersionAtLeast('2.5.0'));
     }
 }

@@ -23,6 +23,17 @@ final class RequestExceptionTest extends TestCase
 
         $this->assertStringContainsString('/api-keys/***', $exception->getMessage());
         $this->assertStringNotContainsString('secret-key', $exception->getMessage());
+
+        $canonical = new RequestException(
+            'DELETE',
+            'https://example.com/api/v1/api-keys/users/user-id/example-key-id',
+            new Response(404, '', [])
+        );
+        $this->assertStringContainsString(
+            '/api/v1/api-keys/users/user-id/***',
+            $canonical->getMessage()
+        );
+        $this->assertStringNotContainsString('example-key-id', $canonical->getMessage());
     }
 
     public function testLeavesCurrentApiKeyAndOtherPathsUnchanged(): void
@@ -56,7 +67,7 @@ final class RequestExceptionTest extends TestCase
             'https://example.com/api/v1/api-keys/***' => static function () use ($client): void {
                 $client->revokeApiKey('secret-key');
             },
-            'https://example.com/api/v1/users/me%40example.com/api-keys/***' => static function () use ($client): void {
+            'https://example.com/api/v1/api-keys/users/me%40example.com/***' => static function () use ($client): void {
                 $client->revokeApiKeyForUser('me@example.com', 'secret-key');
             },
         ];
